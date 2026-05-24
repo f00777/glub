@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Glub - Misiones</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#493900",
+                    "on-secondary-container": "#006575",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#58d6f1",
+                    "on-primary-fixed-variant": "#004e5f",
+                    "outline-variant": "#bcc9ce",
+                    "tertiary-fixed-dim": "#ebc23e",
+                    "surface-variant": "#e5e2e0",
+                    "inverse-surface": "#31302f",
+                    "glub-yellow": "#FFD54F",
+                    "surface-container-highest": "#e5e2e0",
+                    "on-error": "#ffffff",
+                    "background": "#fcf9f7",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#4cd6fb",
+                    "secondary-fixed": "#a7edff",
+                    "secondary-container": "#69e5ff",
+                    "primary-fixed-dim": "#4cd6fb",
+                    "text-soft": "#7F717E",
+                    "primary": "#00677d",
+                    "tertiary-container": "#c6a11a",
+                    "primary-container": "#00b4d8",
+                    "on-primary-fixed": "#001f27",
+                    "on-secondary-fixed": "#001f25",
+                    "on-surface": "#1b1c1b",
+                    "on-background": "#1b1c1b",
+                    "surface-tint": "#00677d",
+                    "surface-bright": "#fcf9f7",
+                    "surface-container-low": "#f6f3f1",
+                    "tertiary-fixed": "#ffe087",
+                    "on-primary-container": "#00414f",
+                    "surface-container": "#f0edeb",
+                    "surface": "#fcf9f7",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-tertiary": "#ffffff",
+                    "surface-foam": "#CAF0F8",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004e5b",
+                    "outline": "#6d797e",
+                    "surface-container-high": "#eae8e6",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ee",
+                    "on-surface-variant": "#3d494d",
+                    "tertiary": "#735c00",
+                    "deep-ocean": "#03045E",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dcd9d8",
+                    "primary-fixed": "#b3ebff",
+                    "secondary": "#006878",
+                    "on-tertiary-fixed": "#241a00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "section-padding": "80px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Lexend"],
+                    "headline-md": ["Lexend"],
+                    "body-md": ["Quicksand"],
+                    "body-lg": ["Quicksand"],
+                    "display-lg": ["Lexend"],
+                    "display-lg-mobile": ["Lexend"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .buoyant-hover {
+            transition: transform 0.3s ease-out;
+        }
+        .buoyant-hover:hover {
+            transform: translateY(-8px);
+        }
+        .wave-bottom {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        .wave-top {
+            position: absolute;
+            top: -1px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #00b4d8 0%, #00677d 100%);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface/70 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-b border-white/20">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<a href="index.html"><img alt="Glub Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300" href="index.html">Inicio</a>
+<div class="relative group">
+    <a class="text-primary font-bold border-b-2 border-primary hover:scale-105 transition-all duration-300 flex items-center gap-1 cursor-default" href="misiones.html">
+        Misiones
+        <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+    </a>
+    <div class="absolute left-0 mt-2 w-64 bg-white/70 backdrop-blur-md border border-white/20 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-2 font-display">
+        <a href="cienciasVida.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">Ciencias de la Vida</a>
+        <a href="cienciasFisicasYQuimicas.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">Ciencias Físicas y Químicas</a>
+        <a href="cienciasTierra.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">Ciencias de la Tierra y el Universo</a>
+    </div>
+</div>
+<div class="relative group">
+    <a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300 flex items-center gap-1 cursor-default" href="conciencia.html">
+        Con-Ciencia
+        <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+    </a>
+    <div class="absolute left-0 mt-2 w-56 bg-white/70 backdrop-blur-md border border-white/20 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-2 font-display">
+        <a href="laboratorioGlub.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">El laboratorio de Glubby</a>
+    </div>
+</div>
+<a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300" href="queEsGlub.html">¿Qué es Glub?</a>
+</nav>
+<a href="misiones.html" class="hidden md:flex bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-[0_4px_14px_0_rgba(0,103,125,0.39)] hover:shadow-[0_6px_20px_rgba(0,103,125,0.23)] hover:-translate-y-1 transition-all duration-300">
+                ¡Juega Ya!
+            </a>
+<!-- Mobile Menu Toggle -->
+<button id="mobile-menu-toggle" class="md:hidden text-primary">
+<span id="menu-icon" class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu-overlay" class="fixed inset-0 bg-black/40 z-[55] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+<!-- Mobile Menu Panel -->
+<nav id="mobile-menu" class="fixed top-0 right-0 h-full w-[280px] bg-surface/95 backdrop-blur-xl z-[60] shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+<div class="flex items-center justify-between p-6 border-b border-outline-variant/30">
+    <a href="index.html"><img alt="Glub Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+    <a href="index.html" class="block px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">Inicio</a>
+    <div>
+        <a href="#" class="mobile-submenu-toggle flex items-center justify-between px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">
+            Misiones
+            <span class="material-symbols-outlined text-sm mobile-arrow transition-transform duration-200">keyboard_arrow_down</span>
+        </a>
+        <div class="hidden pl-4 bg-surface-foam/20">
+            <a href="misiones.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Todas las Misiones</a>
+            <a href="cienciasVida.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Ciencias de la Vida</a>
+            <a href="cienciasFisicasYQuimicas.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Ciencias Físicas y Químicas</a>
+            <a href="cienciasTierra.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Ciencias de la Tierra</a>
+        </div>
+    </div>
+    <div>
+        <a href="#" class="mobile-submenu-toggle flex items-center justify-between px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">
+            Con-Ciencia
+            <span class="material-symbols-outlined text-sm mobile-arrow transition-transform duration-200">keyboard_arrow_down</span>
+        </a>
+        <div class="hidden pl-4 bg-surface-foam/20">
+            <a href="conciencia.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Con-Ciencia</a>
+            <a href="laboratorioGlub.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">El laboratorio de Glubby</a>
+        </div>
+    </div>
+    <a href="queEsGlub.html" class="block px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">¿Qué es Glub?</a>
+</div>
+<div class="p-6 border-t border-outline-variant/30">
+    <a href="misiones.html" class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-lg text-center block">¡Juega Ya!</a>
+</div>
+</nav>
+
+<!-- Hero Header -->
+<header class="relative w-full h-[60vh] flex flex-col items-center justify-center text-center px-gutter hero-bg overflow-hidden">
+<div class="z-10 max-w-4xl">
+<h1 class="text-white font-display-lg text-display-lg-mobile md:text-display-lg mb-4 animate-fade-in">
+                ¡Ponte en Acción!
+            </h1>
+<p class="text-surface-foam font-body-lg text-body-md md:text-body-lg max-w-2xl mx-auto opacity-90">
+                ¡Es hora de cumplir tu propósito, Guardián del agua!
+            </p>
+</div>
+<!-- Animated Bubbles Background Effect -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute w-20 h-20 bg-white/10 rounded-full blur-xl animate-bounce" style="top: 20%; left: 10%; animation-duration: 5s;"></div>
+<div class="absolute w-32 h-32 bg-white/10 rounded-full blur-xl animate-pulse" style="top: 60%; left: 80%; animation-duration: 7s;"></div>
+<div class="absolute w-16 h-16 bg-white/10 rounded-full blur-xl animate-bounce" style="top: 40%; left: 50%; animation-duration: 4s;"></div>
+</div>
+<div class="wave-bottom">
+<svg class="relative block w-full h-[60px] fill-background" data-name="Layer 1" preserveaspectratio="none" viewbox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+</svg>
+</div>
+</header>
+<!-- Introduction Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-section-padding text-center">
+<div class="max-w-3xl mx-auto">
+<p class="font-body-lg text-on-surface-variant leading-relaxed">
+                En esta sección encontrarás las misiones especiales que pondrán a prueba tus conocimientos sobre el recurso más valioso de nuestro mundo. Cada desafío que completes te ayudará a entender por qué el agua es el motor de la vida y cómo tus decisiones diarias pueden salvar ríos, lagos y ecosistemas enteros.
+            </p>
+</div>
+</section>
+<!-- Info Blocks Section -->
+<section class="bg-surface-foam/30 py-section-padding relative">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<h2 class="font-headline-md text-headline-md text-primary text-center mb-12">¿Qué encontrarás aquí?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Unit Missions Block -->
+<div class="glass-card p-8 rounded-[2rem] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<h3 class="font-headline-md text-[24px] text-primary">Misiones de Unidad</h3>
+</div>
+<p class="text-on-surface-variant font-body-md">
+                        Aventuras temáticas diseñadas para explorar la ciencia detrás del agua. Desde el ciclo vital hasta las reacciones químicas más sorprendentes, cada unidad es un nuevo nivel de conocimiento.
+                    </p>
+</div>
+<!-- Water Challenges Block -->
+<div class="glass-card p-8 rounded-[2rem] shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-tertiary-container rounded-full flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<h3 class="font-headline-md text-[24px] text-tertiary">Desafíos Hídricos</h3>
+</div>
+<p class="text-on-surface-variant font-body-md">
+                        Retos rápidos y juegos interactivos que ponen a prueba tus reflejos y sabiduría. ¡Gana insignias exclusivas mientras te conviertes en un experto guardián!
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Game Cards Section -->
+<section class="py-section-padding">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+<!-- Card 1: Ciencias de la Vida -->
+<div class="flex flex-col rounded-[2.5rem] overflow-hidden bg-white shadow-xl buoyant-hover group">
+<div class="relative h-56 overflow-hidden">
+<img alt="Ciencias de la Vida" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A lush, vibrant riverside ecosystem with smiling animated animals like an otter splashing in clean blue water, a frog on a lily pad, and butterflies fluttering around bright flowers. The illustration is in a high-end educational kids style with soft lighting, rich greens, and vibrant blues, evoking a sense of healthy life and natural balance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt4EBVoiYIqN_mMorq434zMqyuQl0d0k_zS4o4vc41LlcsVDlMF1WJ17m4P7yqHRV2TqL37AOdR7gqLFHM7owtQqH3SFEesCw8z7s2nunF9zlF6ySBvcw-PBEAnHA1OFOhTOpKi-AvGG0rbXTengv4UAnshOBwHh6pjD4gNglE0YGyK9kc4JsdqNbAEoBHlWnlq4hWRc-AKR2KyW2O-CGo833IMsi9VHUNijQWdoFSESdZCztiI7YyGicOO3j3bXA17sgxogck"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<div class="p-8 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-surface-foam text-on-secondary-container px-3 py-1 rounded-full font-label-caps text-label-caps">UNIDAD 1</span>
+<span class="material-symbols-outlined text-primary" data-icon="eco">eco</span>
+</div>
+<h4 class="font-headline-md text-[22px] text-primary mb-3">Ciencias de la Vida</h4>
+<p class="text-on-surface-variant font-body-md mb-8 flex-grow">
+                            Descubre cómo el agua sostiene a todos los seres vivos, desde el pequeño renacuajo hasta los grandes árboles del bosque.
+                        </p>
+<a href="cienciasVida.html" class="w-full py-4 px-6 bg-gradient-to-r from-primary to-primary-container text-white rounded-full font-headline-md text-[18px] shadow-lg shadow-primary/20 flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+                            Jugar ahora
+                            <span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+</a>
+</div>
+</div>
+<!-- Card 2: Ciencias Físicas y Químicas -->
+<div class="flex flex-col rounded-[2.5rem] overflow-hidden bg-white shadow-xl buoyant-hover group">
+<div class="relative h-56 overflow-hidden">
+<img alt="Ciencias Físicas y Químicas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Three curious child scientists in a bright, modern laboratory with high-tech equipment and floating colorful bubbles. They are observing chemical reactions in flasks with glowing liquids and molecular models. The style is expert yet playful with a vibrant blue and teal palette, emphasizing discovery and the physical properties of water in a futuristic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdO6ce1hdJ9N_T_4fNLASuArH0Ty5atE1oVEckRefXc3lhxWK6iGCqB8-N_x6GDZ60kdddk4-vXD8O8ZBy2BO2O9rRCAn4mVKwL-R4WlvT8NmQf5SCpTA5vnkDvvwQv3y4dJ81NPgJnH0SEkHNLLiNGBtNUJxMFobd5_r8Vzk8jtlpIgrbP5kYHUuLZEvi8GJXMvObym-ZYz8whjIfSpIDluGcv-WSHxlciklJwubMeeqe2Lkq_koTaooS8rFE91sESlrOZ7OT"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<div class="p-8 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full font-label-caps text-label-caps">UNIDAD 2</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="science">science</span>
+</div>
+<h4 class="font-headline-md text-[22px] text-primary mb-3">Ciencias Físicas y Químicas</h4>
+<p class="text-on-surface-variant font-body-md mb-8 flex-grow">
+                            Explora los estados del agua, las moléculas mágicas y cómo la química ayuda a purificar nuestro recurso vital.
+                        </p>
+<a href="cienciasFisicasYQuimicas.html" class="w-full py-4 px-6 bg-gradient-to-r from-primary to-primary-container text-white rounded-full font-headline-md text-[18px] shadow-lg shadow-primary/20 flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+                            Empezar Misión
+                            <span class="material-symbols-outlined" data-icon="rocket">rocket</span>
+</a>
+</div>
+</div>
+<!-- Card 3: Ciencias de la Tierra y el Universo -->
+<div class="flex flex-col rounded-[2.5rem] overflow-hidden bg-white shadow-xl buoyant-hover group">
+<div class="relative h-56 overflow-hidden">
+<img alt="Ciencias de la Tierra y el Universo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A spectacular cosmic view of Earth from space surrounded by a rocket ship with happy children, friendly aliens in small UFOs, and glowing planets. The Earth is vibrant blue and green, highlighted by soft atmospheric glows. The art style is high-energy and immersive, using deep purples and blues to create a vast, wonderful universe focused on our blue planet." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr9D1BtKCWTPQxsFIs6KkDrYqXdUDspWdp_Vk54VAN6NOW5c7B6os8PqmcdiHeuJA_ttNkEq9Xbxe9CkS--pA6KLNcbi7vil6ThawXPJ5KanfNKxcTuzNjEcRwxyomk090c61erHPgzRiI-gU5jBDHm83NefTTvq4XWjecct1gQCBn13AYmOByI7n1lWWhFdzv1XQD9_zAPB6rzsE7s-zqrAQzSDbp_LhcBPZNDQs1gXqbw39qpODTAFADrDgDd29UxHcQiNIA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<div class="p-8 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full font-label-caps text-label-caps">UNIDAD 3</span>
+<span class="material-symbols-outlined text-secondary" data-icon="public">public</span>
+</div>
+<h4 class="font-headline-md text-[22px] text-primary mb-3">Ciencias de la Tierra y el Universo</h4>
+<p class="text-on-surface-variant font-body-md mb-8 flex-grow">
+                            Viaja a través de los océanos y el espacio para entender por qué la Tierra es el único "planeta azul" que conocemos.
+                        </p>
+<a href="cienciasTierra.html" class="w-full py-4 px-6 bg-gradient-to-r from-primary to-primary-container text-white rounded-full font-headline-md text-[18px] shadow-lg shadow-primary/20 flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+                            Despegar
+                            <span class="material-symbols-outlined" data-icon="explore">explore</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Decorative Spacer with Waves -->
+<div class="relative w-full h-32 overflow-hidden bg-background">
+<div class="absolute bottom-0 w-full">
+<svg class="relative block w-full h-[80px] fill-primary/5" data-name="Layer 1" preserveaspectratio="none" viewbox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,35.26,69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113,2,1200,0Z"></path>
+</svg>
+</div>
+</div>
+<script>
+        // Micro-interactions for buoyant buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.classList.add('buoyant-hover');
+            });
+        });
+
+        // Simple scroll reveal for cards
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.buoyant-hover').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(card);
+        });
+    </script>
+<!-- Footer -->
+<footer class="w-full rounded-t-[40px] relative mt-section-padding bg-gradient-to-b from-primary to-deep-ocean overflow-hidden">
+<!-- Subtle Wave Effect on Footer Top -->
+<div class="absolute top-0 left-0 w-full opacity-10">
+<svg class="w-full h-auto text-white fill-current" viewBox="0 0 1440 120">
+<path d="M0,64L120,74.7C240,85,480,107,720,101.3C960,96,1200,64,1320,48L1440,32L1440,0L1320,0C1200,0,960,0,720,0C480,0,240,0,120,0L0,0Z"></path>
+</svg>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-margin-mobile max-w-container-max mx-auto gap-8 relative z-10">
+<div class="flex flex-col items-center md:items-start gap-4">
+<img alt="Glub Logo" class="h-12 w-auto mb-2" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS">
+<p class="font-body-md text-body-md text-surface-foam/80 max-w-xs text-center md:text-left">
+                     Protegiendo cada gota con diversión. Un proyecto para los guardianes del mañana.
+                 </p>
+</div>
+<nav class="flex flex-wrap justify-center gap-6 font-label-caps text-label-caps"><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="index.html">Inicio</a><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="misiones.html">Misiones</a><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="conciencia.html">Con-Ciencia</a><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="queEsGlub.html">¿Qué es Glub?</a></nav>
+<div class="font-body-md text-body-md text-surface-foam/60 text-sm">
+                © 2026 Glub.
+            </div>
+</div>
+</footer>
+<script src="nav.js"></script>
+</body></html>

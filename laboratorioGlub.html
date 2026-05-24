@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="es-419"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>El laboratorio de Glubby - Glub</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&amp;family=Quicksand:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Design System -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e5e2e0",
+                    "primary-container": "#00b4d8",
+                    "tertiary-container": "#c6a11a",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f3f0ee",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-secondary-fixed": "#001f25",
+                    "surface-variant": "#e5e2e0",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#a7edff",
+                    "on-background": "#1b1c1b",
+                    "surface-container-low": "#f6f3f1",
+                    "on-secondary-container": "#006575",
+                    "surface-bright": "#fcf9f7",
+                    "on-surface": "#1b1c1b",
+                    "secondary": "#006878",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#fcf9f7",
+                    "deep-ocean": "#03045E",
+                    "secondary-fixed-dim": "#58d6f1",
+                    "on-primary-fixed-variant": "#004e5f",
+                    "on-primary-fixed": "#001f27",
+                    "on-tertiary-fixed": "#241a00",
+                    "secondary-container": "#69e5ff",
+                    "on-surface-variant": "#3d494d",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#00414f",
+                    "outline": "#6d797e",
+                    "tertiary-fixed-dim": "#ebc23e",
+                    "primary-fixed-dim": "#4cd6fb",
+                    "outline-variant": "#bcc9ce",
+                    "on-tertiary-container": "#493900",
+                    "on-primary": "#ffffff",
+                    "text-soft": "#7F717E",
+                    "surface-tint": "#00677d",
+                    "surface-dim": "#dcd9d8",
+                    "inverse-primary": "#4cd6fb",
+                    "primary-fixed": "#b3ebff",
+                    "on-secondary-fixed-variant": "#004e5b",
+                    "surface-container": "#f0edeb",
+                    "glub-yellow": "#FFD54F",
+                    "background": "#fcf9f7",
+                    "primary": "#00677d",
+                    "tertiary-fixed": "#ffe087",
+                    "surface-container-high": "#eae8e6",
+                    "tertiary": "#735c00",
+                    "surface-foam": "#CAF0F8",
+                    "inverse-surface": "#31302f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "section-padding": "80px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": [
+                            "Quicksand"
+                    ],
+                    "display-lg": [
+                            "Lexend"
+                    ],
+                    "display-lg-mobile": [
+                            "Lexend"
+                    ],
+                    "label-caps": [
+                            "Lexend"
+                    ],
+                    "headline-md": [
+                            "Lexend"
+                    ],
+                    "body-md": [
+                            "Quicksand"
+                    ]
+            },
+            "fontSize": {
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-lg": [
+                            "56px",
+                            {
+                                    "lineHeight": "64px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "36px",
+                            {
+                                    "lineHeight": "42px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom styles for specific requirements not easily handled by Tailwind alone */
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 103, 125, 0.08);
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .bento-span-2 {
+                grid-column: span 2;
+            }
+            .bento-row-span-2 {
+                grid-row: span 2;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface/70 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-b border-white/20">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<a href="index.html"><img alt="Glub Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300" href="index.html">Inicio</a>
+<div class="relative group">
+    <a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300 flex items-center gap-1 cursor-default" href="misiones.html">
+        Misiones
+        <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+    </a>
+    <div class="absolute left-0 mt-2 w-64 bg-white/70 backdrop-blur-md border border-white/20 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-2 font-display">
+        <a href="cienciasVida.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">Ciencias de la Vida</a>
+        <a href="cienciasFisicasYQuimicas.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">Ciencias Físicas y Químicas</a>
+        <a href="cienciasTierra.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">Ciencias de la Tierra y el Universo</a>
+    </div>
+</div>
+<div class="relative group">
+    <a class="text-primary font-bold border-b-2 border-primary hover:scale-105 transition-all duration-300 flex items-center gap-1 cursor-default" href="conciencia.html">
+        Con-Ciencia
+        <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+    </a>
+    <div class="absolute left-0 mt-2 w-56 bg-white/70 backdrop-blur-md border border-white/20 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-2 font-display">
+        <a href="laboratorioGlub.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">El laboratorio de Glubby</a>
+    </div>
+</div>
+<a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300" href="queEsGlub.html">¿Qué es Glub?</a>
+</nav>
+<a href="misiones.html" class="hidden md:flex bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-[0_4px_14px_0_rgba(0,103,125,0.39)] hover:shadow-[0_6px_20px_rgba(0,103,125,0.23)] hover:-translate-y-1 transition-all duration-300">
+                ¡Juega Ya!
+            </a>
+<!-- Mobile Menu Toggle -->
+<button id="mobile-menu-toggle" class="md:hidden text-primary">
+<span id="menu-icon" class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu-overlay" class="fixed inset-0 bg-black/40 z-[55] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+<!-- Mobile Menu Panel -->
+<nav id="mobile-menu" class="fixed top-0 right-0 h-full w-[280px] bg-surface/95 backdrop-blur-xl z-[60] shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+<div class="flex items-center justify-between p-6 border-b border-outline-variant/30">
+    <a href="index.html"><img alt="Glub Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+    <a href="index.html" class="block px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">Inicio</a>
+    <div>
+        <a href="#" class="mobile-submenu-toggle flex items-center justify-between px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">
+            Misiones
+            <span class="material-symbols-outlined text-sm mobile-arrow transition-transform duration-200">keyboard_arrow_down</span>
+        </a>
+        <div class="hidden pl-4 bg-surface-foam/20">
+            <a href="misiones.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Todas las Misiones</a>
+            <a href="cienciasVida.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Ciencias de la Vida</a>
+            <a href="cienciasFisicasYQuimicas.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Ciencias Físicas y Químicas</a>
+            <a href="cienciasTierra.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Ciencias de la Tierra</a>
+        </div>
+    </div>
+    <div>
+        <a href="#" class="mobile-submenu-toggle flex items-center justify-between px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">
+            Con-Ciencia
+            <span class="material-symbols-outlined text-sm mobile-arrow transition-transform duration-200">keyboard_arrow_down</span>
+        </a>
+        <div class="hidden pl-4 bg-surface-foam/20">
+            <a href="conciencia.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Con-Ciencia</a>
+            <a href="laboratorioGlub.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">El laboratorio de Glubby</a>
+        </div>
+    </div>
+    <a href="queEsGlub.html" class="block px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">¿Qué es Glub?</a>
+</div>
+<div class="p-6 border-t border-outline-variant/30">
+    <a href="misiones.html" class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-lg text-center block">¡Juega Ya!</a>
+</div>
+</nav>
+
+
+<!-- Main Content Canvas -->
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-surface-foam to-background pt-16 pb-32 px-margin-mobile">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0 opacity-40 bg-cover bg-center" data-alt="A bright, playful, and high-end 3D illustration of an underwater science laboratory designed for kids. The setting features futuristic, rounded glass beakers, bubbling water tubes, and glowing aquatic flora in a pristine light-mode aesthetic. The lighting is soft and volumetric, casting gentle cyan and teal reflections. The overall style is Aqua-Modernism, blending educational themes with a sophisticated, glossy glassmorphic look." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDM25_CySu1sIgaFwIVvQGxCg3mHT3ggsCBmKJ8UMiQsZJKvhctLKgv4J9P03JEGgm-BoZnyKrHFug9LwVepujW8kpptsjoIXuhjOdE87EpEazbw69k0J0xWu-NNe5BltHX9Vn2GjKLxV1v84N7BTujfhBXzbLU_76AgYQZH0zbij_fFHS4iQ4RkB8iqgOB9BooK7hJ0S-w-wg7JXz_CTIOQgEztaq2j5HoaP5rFe3WGmLhEAHG-xmQPtugeE_DtP1w9F4grR7K');"></div>
+<div class="relative z-10 glass-card p-12 md:p-16 rounded-[40px] max-w-3xl text-center transform hover:scale-[1.02] transition-transform duration-500">
+<div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-container text-on-primary-container mb-6 shadow-lg">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">science</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6 drop-shadow-sm">El laboratorio de Glubby</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">
+                    ¡Descubre los secretos del agua con estos divertidos experimentos! Prepárate para observar, mezclar y aprender cómo funciona la naturaleza.
+                </p>
+</div>
+<!-- SVG Wave Divider -->
+<div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-20">
+<svg class="relative block w-full h-[60px] md:h-[100px]" data-name="Layer 1" preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C80.21,114.18,171.74,106.84,249.2,85.61,273.7,78.89,298.24,71.05,321.39,56.44Z" fill="#fcf9f7"></path>
+</svg>
+</div>
+</section>
+<!-- Experiments Bento Grid -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-section-padding">
+<div class="bento-grid">
+<!-- Card 1: El Filtro Mágico Natural (Featured) -->
+<article class="glass-card rounded-[32px] p-8 flex flex-col bento-span-2 group hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-surface-foam rounded-full blur-3xl opacity-50 group-hover:opacity-80 transition-opacity"></div>
+<div class="flex items-start gap-6 mb-6 relative z-10">
+<div class="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">filter_alt</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-2">El Filtro Mágico Natural</h2>
+<span class="inline-block px-4 py-1 bg-glub-yellow text-on-tertiary-fixed rounded-full font-label-caps text-label-caps shadow-sm">Objetivo: Entender cómo la naturaleza limpia el agua</span>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-8 relative z-10 flex-grow">
+<div>
+<h3 class="font-body-lg text-body-lg text-secondary mb-3 border-b-2 border-surface-foam pb-1 inline-block">Materiales</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Una botella de plástico cortada, algodón, piedras pequeñas, arena y agua sucia (con tierra).</p>
+<h3 class="font-body-lg text-body-lg text-secondary mb-3 border-b-2 border-surface-foam pb-1 inline-block">Pasos</h3>
+<ul class="list-decimal list-inside space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class="">Pon el algodón en el cuello de la botella (boca abajo).</li>
+<li class="">Agrega una capa de arena y luego una de piedras.</li>
+<li class="">Echa el agua sucia arriba... ¡y mira cómo sale por abajo!</li>
+</ul>
+</div>
+<div class="bg-surface/50 rounded-[24px] p-6 border border-white/50">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<h3 class="font-headline-md text-[24px] text-on-surface">¿Qué sucede?</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                Las capas de piedras y arena funcionan como una red que atrapa la suciedad mientras el agua pasa. En la naturaleza, la tierra limpia el agua de lluvia de la misma forma antes de que llegue a los ríos subterráneos. ¡La Tierra es un filtro gigante!
+                            </p>
+</div>
+</div>
+</article>
+<!-- Card 2: El Frasco de Lluvia -->
+<article class="glass-card rounded-[32px] p-8 flex flex-col group hover:-translate-y-2 transition-all duration-300">
+<div class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">rainy</span>
+</div>
+<h2 class="font-headline-md text-[28px] text-primary mb-4 leading-tight">El Frasco de Lluvia</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 flex-grow">
+<strong class="text-secondary">Objetivo:</strong> Ver con tus propios ojos cómo se forman las nubes y por qué llueve.
+                    </p>
+<div class="space-y-4">
+<p class="font-body-md text-body-md text-on-surface-variant bg-surface/50 p-4 rounded-xl">
+<strong class="block text-secondary mb-1">Pasos:</strong> Vierte agua caliente en el frasco, tapa con un plato, espera y pon hielos sobre el plato.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+<span class="inline-block px-2 py-1 bg-surface-foam text-primary rounded font-bold text-[12px] uppercase mb-1">¿Qué sucede?</span><br>
+                            El vapor caliente sube, choca con el plato frío y se convierte en gotitas que caen. ¡Creaste lluvia!
+                        </p>
+</div>
+</article>
+<!-- Card 3: El "ascensor" de las plantas -->
+<article class="glass-card rounded-[32px] p-8 flex flex-col group hover:-translate-y-2 transition-all duration-300">
+<div class="w-14 h-14 rounded-full bg-[#E8F5E9] text-[#2E7D32] flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">psychiatry</span>
+</div>
+<h2 class="font-headline-md text-[28px] text-primary mb-4 leading-tight">El "ascensor" de las plantas</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 flex-grow">
+<strong class="text-secondary">Objetivo:</strong> Entender cómo el agua viaja desde las raíces hasta las hojas más altas de un árbol.
+                    </p>
+<div class="space-y-4">
+<p class="font-body-md text-body-md text-on-surface-variant bg-surface/50 p-4 rounded-xl">
+<strong class="block text-secondary mb-1">Pasos:</strong> Pon un tallo de apio en agua con colorante y déjalo reposar toda la noche.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+<span class="inline-block px-2 py-1 bg-surface-foam text-primary rounded font-bold text-[12px] uppercase mb-1">¿Qué sucede?</span><br>
+                            Las hojas se tiñen. El agua "camina" hacia arriba, así se alimentan los árboles.
+                        </p>
+</div>
+</article>
+<!-- Card 4: El glaciar en peligro (Span 2) -->
+<article class="glass-card rounded-[32px] p-8 flex flex-col md:flex-row gap-8 bento-span-2 group hover:-translate-y-2 transition-all duration-300 bg-gradient-to-br from-white/80 to-surface-foam/30">
+<div class="md:w-1/3 flex flex-col justify-center">
+<div class="w-16 h-16 rounded-full bg-[#E1F5FE] text-[#0277BD] flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">ac_unit</span>
+</div>
+<h2 class="font-headline-md text-[32px] text-primary mb-4 leading-tight">El glaciar en peligro</h2>
+<span class="inline-block px-4 py-2 bg-error-container text-on-error-container rounded-full font-label-caps text-label-caps self-start mb-4">Cuidado Ambiental</span>
+</div>
+<div class="md:w-2/3 flex flex-col justify-center">
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
+<strong class="text-secondary">Objetivo:</strong> Observar cómo el aumento de la temperatura hace que nuestras reservas de agua dulce desaparezcan.
+                        </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-white/50 p-4 rounded-[20px]">
+<strong class="block text-secondary mb-2 font-body-lg">Pasos</strong>
+<p class="font-body-md text-body-md text-on-surface-variant">En un recipiente pon hielo flotando en agua. En otro, pon hielos sobre una piedra que sobresalga del agua. Marca el nivel y espera a que se derritan.</p>
+</div>
+<div class="bg-surface-foam/40 p-4 rounded-[20px] border border-primary/10">
+<strong class="block text-primary mb-2 font-body-lg">¿Qué sucede?</strong>
+<p class="font-body-md text-body-md text-on-surface-variant">El agua sube mucho más cuando el hielo de la "montaña" se derrite. ¡Por eso cuidar la temperatura ayuda a los glaciares!</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 5: ¿Podemos beber agua de mar? (Span 2) -->
+<article class="glass-card rounded-[32px] p-8 flex flex-col bento-span-2 group hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-surface-foam rounded-full blur-3xl opacity-50 group-hover:opacity-80 transition-opacity"></div>
+<div class="flex items-start gap-6 mb-6 relative z-10">
+<div class="w-16 h-16 rounded-full bg-[#FFF9C4] text-[#FBC02D] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-2">¿Podemos beber agua de mar?</h2>
+<span class="inline-block px-4 py-1 bg-glub-yellow text-on-tertiary-fixed rounded-full font-label-caps text-label-caps shadow-sm">Objetivo: Separar la sal del agua usando solo el sol</span>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-8 relative z-10 flex-grow">
+<div>
+<h3 class="font-body-lg text-body-lg text-secondary mb-3 border-b-2 border-surface-foam pb-1 inline-block">Materiales</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Un bol grande, un vaso pequeño (más bajo que el bol), agua tibia con mucha sal y papel film (transparente).</p>
+<h3 class="font-body-lg text-body-lg text-secondary mb-3 border-b-2 border-surface-foam pb-1 inline-block">Pasos</h3>
+<ul class="list-decimal list-inside space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class="">Pon el agua con sal en el bol grande.</li>
+<li class="">Pon el vaso vacío al centro del bol.</li>
+<li class="">Tapa todo el bol con papel film y pon una piedrecita justo encima del vaso para que el plástico se hunda un poquito hacia el centro.</li>
+<li class="">Déjalo al sol por un par de horas.</li>
+</ul>
+</div>
+<div class="bg-surface/50 rounded-[24px] p-6 border border-white/50">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<h3 class="font-headline-md text-[24px] text-on-surface">¿Qué sucede?</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                El sol evapora el agua, dejando la sal abajo. El vapor choca con el plástico, se convierte en gotitas y cae dentro del vaso. ¡Esa agua es dulce y pura!
+                            </p>
+</div>
+</div>
+</article>
+<!-- Card 6: El experimento del grifo -->
+<article class="glass-card rounded-[32px] p-8 flex flex-col group hover:-translate-y-2 transition-all duration-300">
+<div class="w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<h2 class="font-headline-md text-[28px] text-primary mb-4 leading-tight">El experimento del grifo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 flex-grow">
+<strong class="text-secondary">Objetivo:</strong> Ver cuánta agua se pierde con una pequeña gotera.
+                    </p>
+<div class="space-y-4">
+<p class="font-body-md text-body-md text-on-surface-variant bg-surface/50 p-4 rounded-xl">
+<strong class="block text-secondary mb-1">Materiales y Pasos:</strong> Un grifo que gotee y una taza de medir. Pon la taza debajo de la gota. Toma el tiempo con un reloj y mira cuánto espacio llena en solo 3 minutos.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+<span class="inline-block px-2 py-1 bg-surface-foam text-primary rounded font-bold text-[12px] uppercase mb-1">¿Qué sucede?</span><br>
+                            Aunque parece poco, una sola gota por segundo puede llenar más de 30 vasos de agua en un día. ¡Imagina cuánta agua salvaríamos con los grifos bien cerrados!
+                        </p>
+</div>
+</article>
+<!-- Card 7: El jabón fugitivo -->
+<article class="glass-card rounded-[32px] p-8 flex flex-col group hover:-translate-y-2 transition-all duration-300">
+<div class="w-14 h-14 rounded-full bg-[#E1BEE7] text-[#6A1B9A] flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+</div>
+<h2 class="font-headline-md text-[28px] text-primary mb-4 leading-tight">El jabón fugitivo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 flex-grow">
+<strong class="text-secondary">Objetivo:</strong> Entender cómo el jabón ayuda al agua a limpiar mejor.
+                    </p>
+<div class="space-y-4">
+<p class="font-body-md text-body-md text-on-surface-variant bg-surface/50 p-4 rounded-xl">
+<strong class="block text-secondary mb-1">Materiales y Pasos:</strong> Un plato con agua, pimienta molida y jabón. Esparce pimienta sobre el agua. Ponte una gota de jabón en el dedo y toca el centro del agua.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+<span class="inline-block px-2 py-1 bg-surface-foam text-primary rounded font-bold text-[12px] uppercase mb-1">¿Qué sucede?</span><br>
+                            La pimienta sale disparada hacia los bordes. El jabón rompe la "fuerza" que mantiene unida la superficie del agua, permitiendo que se lleve la suciedad lejos.
+                        </p>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full rounded-t-[40px] relative mt-section-padding bg-gradient-to-b from-primary to-deep-ocean overflow-hidden">
+<!-- Subtle Wave Effect on Footer Top -->
+<div class="absolute top-0 left-0 w-full opacity-10">
+<svg class="w-full h-auto text-white fill-current" viewBox="0 0 1440 120">
+<path d="M0,64L120,74.7C240,85,480,107,720,101.3C960,96,1200,64,1320,48L1440,32L1440,0L1320,0C1200,0,960,0,720,0C480,0,240,0,120,0L0,0Z"></path>
+</svg>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-margin-mobile max-w-container-max mx-auto gap-8 relative z-10">
+<div class="flex flex-col items-center md:items-start gap-4">
+<img alt="Glub Logo" class="h-12 w-auto mb-2" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS">
+<p class="font-body-md text-body-md text-surface-foam/80 max-w-xs text-center md:text-left">
+                     Protegiendo cada gota con diversión. Un proyecto para los guardianes del mañana.
+                 </p>
+</div>
+<nav class="flex flex-wrap justify-center gap-6 font-label-caps text-label-caps"><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="index.html">Inicio</a><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="misiones.html">Misiones</a><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="conciencia.html">Con-Ciencia</a><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="queEsGlub.html">¿Qué es Glub?</a></nav>
+<div class="font-body-md text-body-md text-surface-foam/60 text-sm">
+                © 2026 Glub.
+            </div>
+</div>
+</footer>
+<script src="nav.js"></script>
+</body></html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html lang="es-419"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Con-Ciencia - Glub</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#58d6f1",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#00414f",
+                        "surface-bright": "#fcf9f7",
+                        "surface-container-high": "#eae8e6",
+                        "inverse-primary": "#4cd6fb",
+                        "inverse-on-surface": "#f3f0ee",
+                        "primary-container": "#00b4d8",
+                        "surface": "#fcf9f7",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcd9d8",
+                        "on-background": "#1b1c1b",
+                        "primary-fixed-dim": "#4cd6fb",
+                        "on-secondary-container": "#006575",
+                        "primary": "#00677d",
+                        "on-primary-fixed": "#001f27",
+                        "secondary": "#006878",
+                        "tertiary-container": "#c6a11a",
+                        "text-soft": "#7F717E",
+                        "inverse-surface": "#31302f",
+                        "on-primary": "#ffffff",
+                        "background": "#fcf9f7",
+                        "outline-variant": "#bcc9ce",
+                        "on-secondary-fixed-variant": "#004e5b",
+                        "surface-variant": "#e5e2e0",
+                        "on-surface": "#1b1c1b",
+                        "tertiary-fixed-dim": "#ebc23e",
+                        "surface-foam": "#CAF0F8",
+                        "on-secondary-fixed": "#001f25",
+                        "tertiary": "#735c00",
+                        "surface-container-highest": "#e5e2e0",
+                        "surface-tint": "#00677d",
+                        "deep-ocean": "#03045E",
+                        "primary-fixed": "#b3ebff",
+                        "on-surface-variant": "#3d494d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-container": "#493900",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "glub-yellow": "#FFD54F",
+                        "surface-container": "#f0edeb",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f6f3f1",
+                        "on-primary-fixed-variant": "#004e5f",
+                        "tertiary-fixed": "#ffe087",
+                        "secondary-fixed": "#a7edff",
+                        "secondary-container": "#69e5ff",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "outline": "#6d797e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "bubble": "2rem",
+                        "bubble-lg": "3rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "section-padding": "80px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Lexend", "sans-serif"],
+                        "display-lg-mobile": ["Lexend", "sans-serif"],
+                        "body-md": ["Quicksand", "sans-serif"],
+                        "body-lg": ["Quicksand", "sans-serif"],
+                        "label-caps": ["Lexend", "sans-serif"],
+                        "headline-md": ["Lexend", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "42px", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 8px 32px 0 rgba(0, 103, 125, 0.05);
+        }
+        .bubble-shape {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .wave-divider {
+            position: relative;
+            width: 100%;
+            height: 80px;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .wave-divider svg {
+            position: absolute;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 100%;
+        }
+        
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            border-radius: 2rem;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface/70 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-b border-white/20">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<a href="index.html"><img alt="Glub Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300" href="index.html">Inicio</a>
+<div class="relative group">
+    <a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300 flex items-center gap-1 cursor-default" href="misiones.html">
+        Misiones
+        <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+    </a>
+    <div class="absolute left-0 mt-2 w-64 bg-white/70 backdrop-blur-md border border-white/20 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-2 font-display">
+        <a href="cienciasVida.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">Ciencias de la Vida</a>
+        <a href="cienciasFisicasYQuimicas.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">Ciencias Físicas y Químicas</a>
+        <a href="cienciasTierra.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">Ciencias de la Tierra y el Universo</a>
+    </div>
+</div>
+<div class="relative group">
+    <a class="text-primary font-bold border-b-2 border-primary hover:scale-105 transition-all duration-300 flex items-center gap-1 cursor-default" href="conciencia.html">
+        Con-Ciencia
+        <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+    </a>
+    <div class="absolute left-0 mt-2 w-56 bg-white/70 backdrop-blur-md border border-white/20 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-2 font-display">
+        <a href="laboratorioGlub.html" class="block px-6 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-foam/50 transition-colors">El laboratorio de Glubby</a>
+    </div>
+</div>
+<a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300" href="queEsGlub.html">¿Qué es Glub?</a>
+</nav>
+<a href="misiones.html" class="hidden md:flex bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-[0_4px_14px_0_rgba(0,103,125,0.39)] hover:shadow-[0_6px_20px_rgba(0,103,125,0.23)] hover:-translate-y-1 transition-all duration-300">
+                ¡Juega Ya!
+            </a>
+<!-- Mobile Menu Toggle -->
+<button id="mobile-menu-toggle" class="md:hidden text-primary">
+<span id="menu-icon" class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu-overlay" class="fixed inset-0 bg-black/40 z-[55] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+<!-- Mobile Menu Panel -->
+<nav id="mobile-menu" class="fixed top-0 right-0 h-full w-[280px] bg-surface/95 backdrop-blur-xl z-[60] shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+<div class="flex items-center justify-between p-6 border-b border-outline-variant/30">
+    <a href="index.html"><img alt="Glub Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+    <a href="index.html" class="block px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">Inicio</a>
+    <div>
+        <a href="#" class="mobile-submenu-toggle flex items-center justify-between px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">
+            Misiones
+            <span class="material-symbols-outlined text-sm mobile-arrow transition-transform duration-200">keyboard_arrow_down</span>
+        </a>
+        <div class="hidden pl-4 bg-surface-foam/20">
+            <a href="misiones.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Todas las Misiones</a>
+            <a href="cienciasVida.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Ciencias de la Vida</a>
+            <a href="cienciasFisicasYQuimicas.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Ciencias Físicas y Químicas</a>
+            <a href="cienciasTierra.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Ciencias de la Tierra</a>
+        </div>
+    </div>
+    <div>
+        <a href="#" class="mobile-submenu-toggle flex items-center justify-between px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">
+            Con-Ciencia
+            <span class="material-symbols-outlined text-sm mobile-arrow transition-transform duration-200">keyboard_arrow_down</span>
+        </a>
+        <div class="hidden pl-4 bg-surface-foam/20">
+            <a href="conciencia.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">Con-Ciencia</a>
+            <a href="laboratorioGlub.html" class="block px-6 py-2.5 text-on-surface-variant hover:text-primary text-sm transition-colors">El laboratorio de Glubby</a>
+        </div>
+    </div>
+    <a href="queEsGlub.html" class="block px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">¿Qué es Glub?</a>
+</div>
+<div class="p-6 border-t border-outline-variant/30">
+    <a href="misiones.html" class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-lg text-center block">¡Juega Ya!</a>
+</div>
+</nav>
+
+<!-- Section 1: Hero Header (Updated to match SCREEN_19 style) -->
+<header class="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-surface-foam to-background pt-28 pb-32 px-margin-mobile">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0 opacity-40 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDM25_CySu1sIgaFwIVvQGxCg3mHT3ggsCBmKJ8UMiQsZJKvhctLKgv4J9P03JEGgm-BoZnyKrHFug9LwVepujW8kpptsjoIXuhjOdE87EpEazbw69k0J0xWu-NNe5BltHX9Vn2GjKLxV1v84N7BTujfhBXzbLU_76AgYQZH0zbij_fFHS4iQ4RkB8iqgOB9BooK7hJ0S-w-wg7JXz_CTIOQgEztaq2j5HoaP5rFe3WGmLhEAHG-xmQPtugeE_DtP1w9F4grR7K');"></div>
+<div class="relative z-10 glass-card p-12 md:p-16 rounded-[40px] max-w-3xl text-center transform hover:scale-[1.01] transition-transform duration-500">
+<div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-container text-on-primary-container mb-6 shadow-lg">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">science</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-primary mb-6 drop-shadow-sm">Con-Ciencia</h1>
+<p class="font-body-lg text-on-surface-variant max-w-xl mx-auto">
+            En Con-Ciencia, encontrarás todas las herramientas necesarias para convertirte en un experto en el cuidado de nuestro recurso más valioso. Explora, experimenta y mantente al día con lo que sucede en el mundo del agua.
+        </p>
+</div>
+<!-- SVG Wave Divider -->
+<div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-20">
+<svg class="relative block w-full h-[60px] md:h-[100px]" preserveaspectratio="none" viewbox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C80.21,114.18,171.74,106.84,249.2,85.61,273.7,78.89,298.24,71.05,321.39,56.44Z" fill="#fcf9f7"></path>
+</svg>
+</div>
+</header>
+<!-- Section 2: ¿Qué encontrarás aquí? -->
+<section class="py-section-padding px-margin-mobile md:px-gutter bg-surface relative z-10">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-headline-md text-primary text-center mb-16">¿Qué encontrarás aquí?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+<div class="glass-card rounded-bubble-lg p-8 flex flex-col items-start lg:col-span-2 group hover:-translate-y-2 transition-transform duration-300">
+<div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center mb-6 text-on-primary-container">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<h3 class="font-headline-md text-secondary mb-3 text-2xl">Guía de consejos para guardianes</h3>
+<p class="font-body-md text-on-surface-variant">Trucos y hábitos sencillos que puedes aplicar hoy mismo para salvar miles de litros.</p>
+</div>
+<div class="glass-card rounded-bubble p-8 flex flex-col items-start group hover:-translate-y-2 transition-transform duration-300">
+<div class="w-14 h-14 rounded-full bg-tertiary-container flex items-center justify-center mb-6 text-on-tertiary-container">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">newspaper</span>
+</div>
+<h3 class="font-headline-md text-secondary mb-3 text-2xl">¡Extra, Extra! Noticias del agua</h3>
+<p class="font-body-md text-on-surface-variant">Entérate de lo que está pasando con nuestros ríos, glaciares y el clima en Chile y el mundo.</p>
+</div>
+<div class="glass-card rounded-bubble p-8 flex flex-col items-start group hover:-translate-y-2 transition-transform duration-300">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center mb-6 text-on-secondary-fixed">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">experiment</span>
+</div>
+<h3 class="font-headline-md text-secondary mb-3 text-2xl">El laboratorio de Glubby</h3>
+<p class="font-body-md text-on-surface-variant">Pon a prueba la ciencia con experimentos asombrosos para entender cómo funciona el ciclo del agua.</p>
+</div>
+<div class="glass-card rounded-bubble p-8 flex flex-col items-start group hover:-translate-y-2 transition-transform duration-300">
+<div class="w-14 h-14 rounded-full bg-glub-yellow flex items-center justify-center mb-6 text-on-tertiary-container">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<h3 class="font-headline-md text-secondary mb-3 text-2xl">Sabías que...</h3>
+<p class="font-body-md text-on-surface-variant">Datos curiosos y sorprendentes que te harán ver cada gota de agua de una manera diferente.</p>
+</div>
+<div class="glass-card rounded-bubble p-8 flex flex-col items-start group hover:-translate-y-2 transition-transform duration-300">
+<div class="w-14 h-14 rounded-full bg-error-container flex items-center justify-center mb-6 text-on-error-container">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+</div>
+<h3 class="font-headline-md text-secondary mb-3 text-2xl">Calendario del guardián</h3>
+<p class="font-body-md text-on-surface-variant">¡Fechas para actuar! No te pierdas los días clave para celebrar y proteger nuestra naturaleza.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Guía de consejos (Updated with Carousel) -->
+<section class="py-section-padding px-margin-mobile md:px-gutter bg-surface-container-low relative overflow-hidden">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-12">
+<span class="inline-block px-4 py-1 bg-secondary-fixed text-on-secondary-fixed rounded-full font-label-caps uppercase tracking-widest mb-4">Consejos Prácticos</span>
+<h2 class="font-headline-md text-primary">Guía de consejos para guardianes del agua</h2>
+</div>
+<!-- Carousel -->
+<div class="relative max-w-4xl mx-auto" id="tips-carousel">
+<div class="carousel-container shadow-2xl">
+<div class="carousel-track" id="carousel-track">
+<!-- Slide 1 -->
+<div class="carousel-slide">
+<img alt="Riego Inteligente" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8OBhPjrz-hkbcNTmlhbjqEexekeGur5T677Xj8UoAh08LjxcVq-vkDBLjyZuXqadq58WwtNgrlCKkbYNCSIoKRHJKGuC8axy3BE8QnR-BhUTEso6wSOKK4Qzm9u2mFGFijO0_tCMP5N7jKkof_TO_laPvbBVlWa7wmrG_CG9oDOfZqVTJEySh8aZhPNWDuGfmONYnQk2hwal8XGX4-DsHbIXUIC8OnCZfuHwbg4PMwd4VNfKLhPp69aHKftD81ZxXYCm2pe1N"/>
+</div>
+<!-- Slide 2 -->
+<div class="carousel-slide">
+<img alt="Cierra el grifo" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEC4svkoiL9nvovd_ixNL-KAD5Br_IdTLXA0qbiDsG1rTQitASfwEIUcfOz8dZrrZplgLIKcnu2SNwO6etjfUpqqwQm5qrWiYrfmtt57cqgjhMRFwq1AnCihUCGo5qPjvc0JMJBWFkVNcCV8FhbI35D8eFdAaixkpVZ4N_osEuReZaK3XfmlpuUH2a4H7MQWD1VsCbEa_K25WglR92WDXlhPcpJqS8Sunf0CE2VznbjeeMwNy0_17ObKOw4gsUyCxxiThN4OTk"/>
+</div>
+<!-- Slide 3 -->
+<div class="carousel-slide">
+<img alt="Carga Completa" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvDCKG7hxB72jDinbCP7K75BjOjUhheYYYrG-0fXDom-VJgwu0gFJYfyEI4TD5Th83oV0LaLPYLehwQeF3DujlIii9YPJTE-se_Xnq4M_oWLBlBrR-610G_dn_pxsDa-QIAAnMV9EVdSL0R4kWhXFdFKOcLG3zcGQvxOFfrZe2coRolj1NOIoJsY0zrW5iRIoHvpl1ssfvDC2t1QjW_Q6AhtrfqlZindF9DtYFh6o1Cm1uKayZwDg47YMo-bh47fi1BG7sp534"/>
+</div>
+<!-- Slide 4 -->
+<div class="carousel-slide">
+<img alt="Reutiliza con Ingenio" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-69Ta2QSIznPz-v6-HqfUxRmDFmcqh_YAuWvWeyQDISpNq9J192Ymm_vk6eNZxYzTYqkv6BgAttMp0wwRkkhvv5NX09UQpMsB7tQ9SJxdwdcbAVpsR6dRoGGGmV7TmhU57BQh1a5mPLm-813aFQ96u6jkh8OJhpnVkqaCiSj5tyOcuXIYC8OKs8S6yn8bV2nanw1ZwOxMV2IDRiqJYyq8O23ij0kF8yxOviILbsYIebXjMfF4kJ-DrI0KcLidOddTe8MzviZi"/>
+</div>
+<!-- Slide 5 -->
+<div class="carousel-slide">
+<img alt="El Reto de los 5 Minutos" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADSouh5rfQ1qiavgiEx8Soo9K9VOr6SOtFVlq5a9bswVmSsgF7zy0I-JPQqEYflo0HdsQNskyNSz_Rw3krKTQUe1bzdwX15IyhMhXyQV8pHuiUKpeWB4wgDZ9O0rlDhlaRIcQsqIfWfm7a1t2NdHbK1ERMyJuxrRE0qX3QQeJ7tjSczu7F92dYvsUdDQ_X-1CYGJ9YXG7ChvioEtcMl7Q_C4IcbrXLcPIM0iyDq-Pp3NVQdUeEETaQxU8mOqr17UltNIZ2dRmZ"/>
+</div>
+<!-- Slide 6 -->
+<div class="carousel-slide">
+<img alt="Detective de Fugas" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJUCZU7W6lO88ECDLVgiBU07SxVvqfNE5gtxtlOX8md2zu6gdWqZT4_m2ZN2HMCBDLLXk4Ysz3YPPgVtDBi_SeJefJckJbVI17_sd0mLw-O_fVxlAh1KYlta-wb2JsyCxJdMKDWZLOj_g0ahTYUeybg3ivOq3JC5-yzwr8tc-vSRHjEQkxuENuZru4jA81R7bx8UkLbL3u8-2vZMKkMeGynuR2SG6_h2y1DIGKOIkdufOFKZnS5imi2UC8GsVPwOUYtnDu3IpH"/>
+</div>
+<!-- Slide 7 -->
+<div class="carousel-slide">
+<img alt="Atrapa la lluvia" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA_y462t6Gayo8hA8ny9MLSaDVkAEUezT8CAGDjv6McDjgkcrrzwZRKbw8BKJnavoprNhY5snAGv_5TekMreksy6vlQuPkthbGdSWmXhIgrUwkW_IzJqkt3wTPyx8Hw2U1JhDS-ADWOLyNJIK1AC3YmPR2tHDRoFf2IvdCEHos68-6zwNcSX6kJSrVgdYBFX7uxsW5FFA6SRcYVI6u0PawdoTUP_qkm511vVBcCs5M2oG7A7YL-2INl9GHbo1HC3NhPekBvO06"/>
+</div>
+</div>
+</div>
+<!-- Navigation Controls -->
+<button class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm text-primary shadow-lg hover:bg-white transition-colors z-20" id="prev-btn">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm text-primary shadow-lg hover:bg-white transition-colors z-20" id="next-btn">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<!-- Dots Indicator -->
+<div class="flex justify-center gap-2 mt-6">
+<div class="w-2.5 h-2.5 rounded-full bg-primary/40 dot-indicator active:bg-primary" data-index="0"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dot-indicator" data-index="1"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dot-indicator" data-index="2"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dot-indicator" data-index="3"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dot-indicator" data-index="4"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dot-indicator" data-index="5"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dot-indicator" data-index="6"></div>
+</div>
+</div>
+</div>
+</section>
+<script>
+    const track = document.getElementById('carousel-track');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const dots = document.querySelectorAll('.dot-indicator');
+    let currentIndex = 0;
+    const slidesCount = 7;
+
+    function updateCarousel() {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, idx) => {
+            if (idx === currentIndex) {
+                dot.classList.replace('bg-primary/20', 'bg-primary');
+            } else {
+                dot.classList.replace('bg-primary', 'bg-primary/20');
+            }
+        });
+    }
+
+    nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % slidesCount;
+        updateCarousel();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + slidesCount) % slidesCount;
+        updateCarousel();
+    });
+
+    // Simple auto-play
+    let autoPlayInterval = setInterval(() => {
+        currentIndex = (currentIndex + 1) % slidesCount;
+        updateCarousel();
+    }, 5000);
+
+    // Stop auto-play on interaction
+    [prevBtn, nextBtn].forEach(btn => btn.addEventListener('mousedown', () => clearInterval(autoPlayInterval)));
+</script>
+<!-- Wave Transition -->
+<div class="wave-divider bg-surface-container-low">
+<svg preserveaspectratio="none" viewbox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+<path class="fill-surface-foam" d="M985.66,92.83C906.67,72,823.78,31,743.09,14.58,660.83-2.76,575.04-1.75,492.65,15,434.82,26.7,378.66,46.05,320.66,56.83,279,67.74,237.66,83.82,195.66,93.85c-65.56,15.89-136.68,14.63-196.39-7.65V120H1200V3C1132.19,29.09,1055.71,74.35,985.66,92.83Z"></path>
+</svg>
+</div>
+<!-- Section 4: ¡Extra, Extra! Noticias del agua -->
+<section class="py-section-padding px-margin-mobile md:px-gutter bg-surface-foam relative">
+<div class="max-w-container-max mx-auto">
+<div class="flex items-center gap-4 mb-12">
+<span class="material-symbols-outlined text-primary text-5xl">newspaper</span>
+<h2 class="font-headline-md text-primary">¡Extra, Extra! Noticias del agua</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,103,125,0.08)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-fixed rounded-bl-full -mr-4 -mt-4 opacity-50 transition-transform group-hover:scale-110"></div>
+<span class="material-symbols-outlined text-secondary text-3xl mb-4 relative z-10">water_drop</span>
+<h3 class="font-headline-md text-xl text-primary mb-3 relative z-10">¡Tendremos un año lluvioso!</h3>
+<p class="font-body-md text-on-surface-variant relative z-10">Los expertos dicen que el fenómeno de "El Niño" podría traer más lluvias este invierno a la zona centro de Chile. ¡Crucemos los dedos para que nuestros ríos se llenen de nuevo!</p>
+</div>
+<div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,103,125,0.08)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary-fixed rounded-bl-full -mr-4 -mt-4 opacity-50 transition-transform group-hover:scale-110"></div>
+<span class="material-symbols-outlined text-secondary text-3xl mb-4 relative z-10">search</span>
+<h3 class="font-headline-md text-xl text-primary mb-3 relative z-10">Embalses en observación</h3>
+<p class="font-body-md text-on-surface-variant relative z-10">En la Región de Coquimbo, el agua está muy bajita (solo un 14% de capacidad). Por eso, cada gota que ahorres en casa ayuda a que esa reserva dure más tiempo.</p>
+</div>
+<div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,103,125,0.08)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary-fixed rounded-bl-full -mr-4 -mt-4 opacity-50 transition-transform group-hover:scale-110"></div>
+<span class="material-symbols-outlined text-secondary text-3xl mb-4 relative z-10">verified_user</span>
+<h3 class="font-headline-md text-xl text-primary mb-3 relative z-10">Agua asegurada</h3>
+<p class="font-body-md text-on-surface-variant relative z-10">¡Buenas noticias! El Ministro de Obras Públicas confirmó que, a pesar de la sequía, hay suficiente agua guardada para el consumo humano durante este semestre.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Sabías que... -->
+<section class="py-section-padding px-margin-mobile md:px-gutter bg-surface relative">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-headline-md text-primary text-center mb-16">Sabías que...</h2>
+<div class="flex flex-col lg:flex-row gap-6 items-stretch justify-center">
+<div class="flex-1 bg-glub-yellow/20 rounded-[3rem] p-8 md:p-10 text-center relative mt-8 lg:mt-0 lg:translate-y-8 glass-card border-none">
+<div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto -mt-16 mb-6 shadow-sm">
+<span class="material-symbols-outlined text-4xl text-tertiary-container" style="font-variation-settings: 'FILL' 1;">face</span>
+</div>
+<h3 class="font-headline-md text-xl text-on-tertiary-container mb-4">¡Somos agua!</h3>
+<p class="font-body-md text-on-surface-variant">¿Sabías que casi el 70% de tu cuerpo es agua? ¡Eres básicamente una gota de agua con piernas!</p>
+</div>
+<div class="flex-1 bg-primary-fixed-dim/20 rounded-[3rem] p-8 md:p-10 text-center relative glass-card border-none">
+<div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto -mt-16 mb-6 shadow-sm">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">hourglass_bottom</span>
+</div>
+<h3 class="font-headline-md text-xl text-primary mb-4">Agua muy antigua</h3>
+<p class="font-body-md text-on-surface-variant">El agua que bebes hoy es la misma que existía en la época de los dinosaurios. ¡Se recicla una y otra vez!</p>
+</div>
+<div class="flex-1 bg-secondary-fixed/30 rounded-[3rem] p-8 md:p-10 text-center relative mt-8 lg:mt-0 lg:translate-y-8 glass-card border-none">
+<div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto -mt-16 mb-6 shadow-sm">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">diamond</span>
+</div>
+<h3 class="font-headline-md text-xl text-secondary mb-4">El tesoro escondido</h3>
+<p class="font-body-md text-on-surface-variant">Solo el <strong>0,007%</strong> de toda el agua del planeta es potable (segura para beber). ¡Por eso es un tesoro que debemos cuidar!</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Wave Transition -->
+<div class="wave-divider bg-surface">
+<svg preserveaspectratio="none" viewbox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+<path class="fill-surface-container-high" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.34,196.39,103.45C238.4,93.42,279.7,77.34,321.39,56.44Z"></path>
+</svg>
+</div>
+<!-- Section 6: Calendario del guardián -->
+<section class="py-section-padding px-margin-mobile md:px-gutter bg-surface-container-high relative">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-primary mb-4">Calendario del guardián: ¡Fechas para actuar!</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">El agua no está sola; ella cuida de las montañas, los árboles y los océanos. Marca estas fechas en tu calendario y prepárate para las misiones especiales de cada mes:</p>
+</div>
+<div class="max-w-3xl mx-auto bg-white rounded-[2.5rem] p-8 md:p-12 shadow-[0_8px_30px_rgb(0,103,125,0.05)] border border-white/50 relative overflow-hidden">
+<div class="absolute right-0 bottom-0 w-64 h-64 bg-surface-foam rounded-tl-full opacity-30 pointer-events-none"></div>
+<ul class="space-y-6 relative z-10">
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1">22 Mar</div>
+<div class="flex-1 bg-surface-foam/40 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">💧</span>
+<span class="font-body-md text-on-surface-variant"><strong class="font-bold text-on-surface">Día Mundial del Agua</strong> (¡Nuestra fiesta más grande!)</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1">26 Mar</div>
+<div class="flex-1 bg-surface-foam/20 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">🌤️</span>
+<span class="font-body-md text-on-surface-variant">Día Mundial del Clima</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1">22 Abr</div>
+<div class="flex-1 bg-surface-foam/40 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">🌍</span>
+<span class="font-body-md text-on-surface-variant">Día Mundial de la Tierra</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1">9 May</div>
+<div class="flex-1 bg-surface-foam/20 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">🐦</span>
+<span class="font-body-md text-on-surface-variant">Día Internacional de las Aves</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1">5 Jun</div>
+<div class="flex-1 bg-surface-foam/40 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">🌿</span>
+<span class="font-body-md text-on-surface-variant">Día Mundial del Medio Ambiente</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1">8 Jun</div>
+<div class="flex-1 bg-surface-foam/20 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">🌊</span>
+<span class="font-body-md text-on-surface-variant">Día de los Océanos</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1">28 Jun</div>
+<div class="flex-1 bg-surface-foam/40 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">🌳</span>
+<span class="font-body-md text-on-surface-variant">Día del Árbol</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1 leading-tight">Último vie<br/><span class="text-sm">de Sep</span></div>
+<div class="flex-1 bg-surface-foam/20 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">🏖️</span>
+<span class="font-body-md text-on-surface-variant">Día de Limpieza de Playas y Costas</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1">2 Oct</div>
+<div class="flex-1 bg-surface-foam/40 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">🇨🇱</span>
+<span class="font-body-md text-on-surface-variant">Día Nacional del Medio Ambiente</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="min-w-[120px] font-headline-md text-lg text-primary mt-1">11 Dic</div>
+<div class="flex-1 bg-surface-foam/20 rounded-xl p-4 flex items-center gap-3">
+<span class="text-2xl">🏔️</span>
+<span class="font-body-md text-on-surface-variant">Día de las Montañas</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full rounded-t-[40px] relative mt-section-padding bg-gradient-to-b from-primary to-deep-ocean overflow-hidden">
+<!-- Subtle Wave Effect on Footer Top -->
+<div class="absolute top-0 left-0 w-full opacity-10">
+<svg class="w-full h-auto text-white fill-current" viewBox="0 0 1440 120">
+<path d="M0,64L120,74.7C240,85,480,107,720,101.3C960,96,1200,64,1320,48L1440,32L1440,0L1320,0C1200,0,960,0,720,0C480,0,240,0,120,0L0,0Z"></path>
+</svg>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-margin-mobile max-w-container-max mx-auto gap-8 relative z-10">
+<div class="flex flex-col items-center md:items-start gap-4">
+<img alt="Glub Logo" class="h-12 w-auto mb-2" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS">
+<p class="font-body-md text-body-md text-surface-foam/80 max-w-xs text-center md:text-left">
+                     Protegiendo cada gota con diversión. Un proyecto para los guardianes del mañana.
+                 </p>
+</div>
+<nav class="flex flex-wrap justify-center gap-6 font-label-caps text-label-caps"><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="index.html">Inicio</a><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="misiones.html">Misiones</a><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="conciencia.html">Con-Ciencia</a><a class="text-surface-foam/80 hover:text-white hover:-translate-y-1 transition-transform" href="queEsGlub.html">¿Qué es Glub?</a></nav>
+<div class="font-body-md text-body-md text-surface-foam/60 text-sm">
+                © 2026 Glub.
+            </div>
+</div>
+</footer>
+<script src="nav.js"></script>
+</body></html>
