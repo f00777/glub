@@ -481,8 +481,8 @@
   if (stored === 'dark' || stored === 'light') {
     applyTheme(stored);
   } else {
-    // Default to light
-    applyTheme('light');
+    // Default to dark
+    applyTheme('dark');
   }
 
   // Re-apply after DOM load to ensure toggle icons are updated
