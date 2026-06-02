@@ -156,13 +156,14 @@
             flex-shrink: 0;
         }
     </style>
+<script src="theme.js"></script>
 </head>
 <body class="bg-surface text-on-surface font-body-md overflow-x-hidden antialiased">
 <!-- TopAppBar -->
 <header class="bg-surface/70 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-b border-white/20">
 <div class="flex justify-between items-center h-20 px-margin-mobile md:px-gutter max-w-container-max mx-auto">
 <div class="flex items-center gap-2">
-<a href="index.html"><img alt="Glub Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+<a href="index.html"><img alt="Glub Logo" class="h-10 w-auto" src="img/glub_logo.png"></a>
 </div>
 <!-- Desktop Nav -->
 <nav class="hidden md:flex items-center gap-8 font-body-md text-body-md">
@@ -189,9 +190,15 @@
 </div>
 <a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300" href="queEsGlub.html">¿Qué es Glub?</a>
 </nav>
-<a href="misiones.html" class="hidden md:flex bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-[0_4px_14px_0_rgba(0,103,125,0.39)] hover:shadow-[0_6px_20px_rgba(0,103,125,0.23)] hover:-translate-y-1 transition-all duration-300">
+<div class="hidden md:flex items-center gap-4">
+<button class="theme-toggle" onclick="toggleGlubTheme()" aria-label="Cambiar tema">
+<span class="theme-toggle-icon theme-toggle-sun active material-symbols-outlined">light_mode</span>
+<span class="theme-toggle-icon theme-toggle-moon material-symbols-outlined">dark_mode</span>
+</button>
+<a href="misiones.html" class="bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-[0_4px_14px_0_rgba(0,103,125,0.39)] hover:shadow-[0_6px_20px_rgba(0,103,125,0.23)] hover:-translate-y-1 transition-all duration-300">
                 ¡Juega Ya!
             </a>
+</div>
 <!-- Mobile Menu Toggle -->
 <button id="mobile-menu-toggle" class="md:hidden text-primary">
 <span id="menu-icon" class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>menu</span>
@@ -203,9 +210,13 @@
 <!-- Mobile Menu Panel -->
 <nav id="mobile-menu" class="fixed top-0 right-0 h-full w-[280px] bg-surface/95 backdrop-blur-xl z-[60] shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
 <div class="flex items-center justify-between p-6 border-b border-outline-variant/30">
-    <a href="index.html"><img alt="Glub Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+    <a href="index.html"><img alt="Glub Logo" class="h-8 w-auto" src="img/glub_logo.png"></a>
 </div>
 <div class="flex-1 overflow-y-auto py-4">
+    <button class="theme-toggle-mobile" onclick="toggleGlubTheme()" aria-label="Cambiar tema">
+        <span class="material-symbols-outlined theme-toggle-mobile-icon">dark_mode</span>
+        <span class="theme-toggle-label">Modo Oscuro</span>
+    </button>
     <a href="index.html" class="block px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">Inicio</a>
     <div>
         <a href="#" class="mobile-submenu-toggle flex items-center justify-between px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">
@@ -312,31 +323,31 @@
 <div class="carousel-track" id="carousel-track">
 <!-- Slide 1 -->
 <div class="carousel-slide">
-<img alt="Riego Inteligente" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8OBhPjrz-hkbcNTmlhbjqEexekeGur5T677Xj8UoAh08LjxcVq-vkDBLjyZuXqadq58WwtNgrlCKkbYNCSIoKRHJKGuC8axy3BE8QnR-BhUTEso6wSOKK4Qzm9u2mFGFijO0_tCMP5N7jKkof_TO_laPvbBVlWa7wmrG_CG9oDOfZqVTJEySh8aZhPNWDuGfmONYnQk2hwal8XGX4-DsHbIXUIC8OnCZfuHwbg4PMwd4VNfKLhPp69aHKftD81ZxXYCm2pe1N"/>
+<img alt="Riego Inteligente" class="w-full h-[60vh] md:h-[500px] object-contain block" src="img/carrusel/ConsejoPráctico1.png"/>
 </div>
 <!-- Slide 2 -->
 <div class="carousel-slide">
-<img alt="Cierra el grifo" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEC4svkoiL9nvovd_ixNL-KAD5Br_IdTLXA0qbiDsG1rTQitASfwEIUcfOz8dZrrZplgLIKcnu2SNwO6etjfUpqqwQm5qrWiYrfmtt57cqgjhMRFwq1AnCihUCGo5qPjvc0JMJBWFkVNcCV8FhbI35D8eFdAaixkpVZ4N_osEuReZaK3XfmlpuUH2a4H7MQWD1VsCbEa_K25WglR92WDXlhPcpJqS8Sunf0CE2VznbjeeMwNy0_17ObKOw4gsUyCxxiThN4OTk"/>
+<img alt="Cierra el grifo" class="w-full h-[60vh] md:h-[500px] object-contain block" src="img/carrusel/ConsejoPráctico2.png"/>
 </div>
 <!-- Slide 3 -->
 <div class="carousel-slide">
-<img alt="Carga Completa" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvDCKG7hxB72jDinbCP7K75BjOjUhheYYYrG-0fXDom-VJgwu0gFJYfyEI4TD5Th83oV0LaLPYLehwQeF3DujlIii9YPJTE-se_Xnq4M_oWLBlBrR-610G_dn_pxsDa-QIAAnMV9EVdSL0R4kWhXFdFKOcLG3zcGQvxOFfrZe2coRolj1NOIoJsY0zrW5iRIoHvpl1ssfvDC2t1QjW_Q6AhtrfqlZindF9DtYFh6o1Cm1uKayZwDg47YMo-bh47fi1BG7sp534"/>
+<img alt="Carga Completa" class="w-full h-[60vh] md:h-[500px] object-contain block" src="img/carrusel/ConsejoPráctico3.png"/>
 </div>
 <!-- Slide 4 -->
 <div class="carousel-slide">
-<img alt="Reutiliza con Ingenio" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-69Ta2QSIznPz-v6-HqfUxRmDFmcqh_YAuWvWeyQDISpNq9J192Ymm_vk6eNZxYzTYqkv6BgAttMp0wwRkkhvv5NX09UQpMsB7tQ9SJxdwdcbAVpsR6dRoGGGmV7TmhU57BQh1a5mPLm-813aFQ96u6jkh8OJhpnVkqaCiSj5tyOcuXIYC8OKs8S6yn8bV2nanw1ZwOxMV2IDRiqJYyq8O23ij0kF8yxOviILbsYIebXjMfF4kJ-DrI0KcLidOddTe8MzviZi"/>
+<img alt="Reutiliza con Ingenio" class="w-full h-[60vh] md:h-[500px] object-contain block" src="img/carrusel/ConsejoPráctico4.png"/>
 </div>
 <!-- Slide 5 -->
 <div class="carousel-slide">
-<img alt="El Reto de los 5 Minutos" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADSouh5rfQ1qiavgiEx8Soo9K9VOr6SOtFVlq5a9bswVmSsgF7zy0I-JPQqEYflo0HdsQNskyNSz_Rw3krKTQUe1bzdwX15IyhMhXyQV8pHuiUKpeWB4wgDZ9O0rlDhlaRIcQsqIfWfm7a1t2NdHbK1ERMyJuxrRE0qX3QQeJ7tjSczu7F92dYvsUdDQ_X-1CYGJ9YXG7ChvioEtcMl7Q_C4IcbrXLcPIM0iyDq-Pp3NVQdUeEETaQxU8mOqr17UltNIZ2dRmZ"/>
+<img alt="El Reto de los 5 Minutos" class="w-full h-[60vh] md:h-[500px] object-contain block" src="img/carrusel/ConsejoPráctico5.png"/>
 </div>
 <!-- Slide 6 -->
 <div class="carousel-slide">
-<img alt="Detective de Fugas" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJUCZU7W6lO88ECDLVgiBU07SxVvqfNE5gtxtlOX8md2zu6gdWqZT4_m2ZN2HMCBDLLXk4Ysz3YPPgVtDBi_SeJefJckJbVI17_sd0mLw-O_fVxlAh1KYlta-wb2JsyCxJdMKDWZLOj_g0ahTYUeybg3ivOq3JC5-yzwr8tc-vSRHjEQkxuENuZru4jA81R7bx8UkLbL3u8-2vZMKkMeGynuR2SG6_h2y1DIGKOIkdufOFKZnS5imi2UC8GsVPwOUYtnDu3IpH"/>
+<img alt="Detective de Fugas" class="w-full h-[60vh] md:h-[500px] object-contain block" src="img/carrusel/ConsejoPráctico6.png"/>
 </div>
 <!-- Slide 7 -->
 <div class="carousel-slide">
-<img alt="Atrapa la lluvia" class="w-full h-auto block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA_y462t6Gayo8hA8ny9MLSaDVkAEUezT8CAGDjv6McDjgkcrrzwZRKbw8BKJnavoprNhY5snAGv_5TekMreksy6vlQuPkthbGdSWmXhIgrUwkW_IzJqkt3wTPyx8Hw2U1JhDS-ADWOLyNJIK1AC3YmPR2tHDRoFf2IvdCEHos68-6zwNcSX6kJSrVgdYBFX7uxsW5FFA6SRcYVI6u0PawdoTUP_qkm511vVBcCs5M2oG7A7YL-2INl9GHbo1HC3NhPekBvO06"/>
+<img alt="Atrapa la lluvia" class="w-full h-[60vh] md:h-[500px] object-contain block" src="img/carrusel/ConsejoPráctico7.png"/>
 </div>
 </div>
 </div>
@@ -562,7 +573,7 @@
 </div>
 <div class="flex flex-col md:flex-row justify-between items-center py-12 px-margin-mobile max-w-container-max mx-auto gap-8 relative z-10">
 <div class="flex flex-col items-center md:items-start gap-4">
-<img alt="Glub Logo" class="h-12 w-auto mb-2" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS">
+<img alt="Glub Logo" class="h-12 w-auto mb-2" src="img/glub_logo.png">
 <p class="font-body-md text-body-md text-surface-foam/80 max-w-xs text-center md:text-left">
                      Protegiendo cada gota con diversión. Un proyecto para los guardianes del mañana.
                  </p>

@@ -133,13 +133,14 @@
             fill: #CAF0F8;
         }
     </style>
+<script src="theme.js"></script>
 </head>
 <body class="text-on-surface font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container bg-surface-container-lowest">
 <!-- TopAppBar -->
 <header class="bg-surface/70 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-b border-white/20">
 <div class="flex justify-between items-center h-20 px-margin-mobile md:px-gutter max-w-container-max mx-auto">
 <div class="flex items-center gap-2">
-<a href="index.html"><img alt="Glub Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+<a href="index.html"><img alt="Glub Logo" class="h-10 w-auto" src="img/glub_logo.png"></a>
 </div>
 <!-- Desktop Nav -->
 <nav class="hidden md:flex items-center gap-8 font-body-md text-body-md">
@@ -166,9 +167,15 @@
 </div>
 <a class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300" href="queEsGlub.html">¿Qué es Glub?</a>
 </nav>
-<a href="misiones.html" class="hidden md:flex bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-[0_4px_14px_0_rgba(0,103,125,0.39)] hover:shadow-[0_6px_20px_rgba(0,103,125,0.23)] hover:-translate-y-1 transition-all duration-300">
+<div class="hidden md:flex items-center gap-4">
+<button class="theme-toggle" onclick="toggleGlubTheme()" aria-label="Cambiar tema">
+<span class="theme-toggle-icon theme-toggle-sun active material-symbols-outlined">light_mode</span>
+<span class="theme-toggle-icon theme-toggle-moon material-symbols-outlined">dark_mode</span>
+</button>
+<a href="misiones.html" class="bg-gradient-to-r from-primary to-secondary text-on-primary font-label-caps text-label-caps py-3 px-6 rounded-full shadow-[0_4px_14px_0_rgba(0,103,125,0.39)] hover:shadow-[0_6px_20px_rgba(0,103,125,0.23)] hover:-translate-y-1 transition-all duration-300">
                 ¡Juega Ya!
             </a>
+</div>
 <!-- Mobile Menu Toggle -->
 <button id="mobile-menu-toggle" class="md:hidden text-primary">
 <span id="menu-icon" class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>menu</span>
@@ -180,9 +187,13 @@
 <!-- Mobile Menu Panel -->
 <nav id="mobile-menu" class="fixed top-0 right-0 h-full w-[280px] bg-surface/95 backdrop-blur-xl z-[60] shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
 <div class="flex items-center justify-between p-6 border-b border-outline-variant/30">
-    <a href="index.html"><img alt="Glub Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS"></a>
+    <a href="index.html"><img alt="Glub Logo" class="h-8 w-auto" src="img/glub_logo.png"></a>
 </div>
 <div class="flex-1 overflow-y-auto py-4">
+    <button class="theme-toggle-mobile" onclick="toggleGlubTheme()" aria-label="Cambiar tema">
+        <span class="material-symbols-outlined theme-toggle-mobile-icon">dark_mode</span>
+        <span class="theme-toggle-label">Modo Oscuro</span>
+    </button>
     <a href="index.html" class="block px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">Inicio</a>
     <div>
         <a href="#" class="mobile-submenu-toggle flex items-center justify-between px-6 py-3 text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors">
@@ -213,8 +224,7 @@
 </div>
 </nav>
 
-<section class="relative w-full min-h-[60vh] flex items-center justify-center pt-20 pb-32 px-margin-mobile md:px-gutter bg-cover bg-center bg-no-repeat" style="background-image: url('https://lh3.googleusercontent.com/aida/ADBb0uj_p-swQZXzmQBRFYx3CGkuloYt5toAqrXrlvcE_HOphnXkSJ3mhdGuDY2q9qdkMPS7mXOlsmohS4TxEqHP6So8RCTF1b-QznUkvRrkGdUBR-xvr-DgGN1hudzltjlI9FsP_LMYgoVMbwXuYUNH-ZDYzczMi3hCiDFhxZWO30fbvtOiKXoceKuakrniJPDol91dfoRsM7CcCdmlLbd4A4A5_qJp7JuOFmYAqZCQMA9Fe6oGUzYChZwH');">
-<div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+<section class="relative w-full min-h-[60vh] flex items-center justify-center pt-20 pb-32 px-margin-mobile md:px-gutter bg-cover bg-center bg-no-repeat" style="background-image: url('img/cienciasQuimicasPortada.png');">
 <div class="relative z-10 max-w-4xl mx-auto glass-panel rounded-[2.5rem] p-8 md:p-16 text-center shadow-lg">
 <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary drop-shadow-sm">
                 Ciencias Físicas y Químicas
@@ -299,7 +309,7 @@
 </div>
 <div class="flex flex-col md:flex-row justify-between items-center py-12 px-margin-mobile max-w-container-max mx-auto gap-8 relative z-10">
 <div class="flex flex-col items-center md:items-start gap-4">
-<img alt="Glub Logo" class="h-12 w-auto mb-2" src="https://lh3.googleusercontent.com/aida/ADBb0ujr5Ny-dom3a-S-LqtEStV9o1jNevAO_6uxrW2pJikTTIwuQRZ00S_78oFu7Edch9AizZSV5TPG4Z2HeFjzHL-tF1qdu-P6U0HHftIq3Ieww_mRoe4cmyPqWuPxyIfc_sjHjmYekY8nF5JfQmLY-AMqViHXmntT5zjlM0IQyxAT-Jn9VJKAJBZTgoDhnDeNCoCBClKPMkhL7OH6w9hk9SJuOz9_MhP7OoRKFMCuWCBl7rb9RIhdm4bS">
+<img alt="Glub Logo" class="h-12 w-auto mb-2" src="img/glub_logo.png">
 <p class="font-body-md text-body-md text-surface-foam/80 max-w-xs text-center md:text-left">
                      Protegiendo cada gota con diversión. Un proyecto para los guardianes del mañana.
                  </p>
