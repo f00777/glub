@@ -28,7 +28,8 @@
     ];
 
     let currentDialogue = 0;
-    const TOTAL_TRASH = 4;
+    let isTyping = false;
+    const TOTAL_TRASH = 12;
     let trashRemoved = 0;
 
     // ============================================================
@@ -38,6 +39,7 @@
         return new Promise((resolve) => {
             element.textContent = '';
             element.classList.remove('done');
+            isTyping = true;
             let i = 0;
             const interval = setInterval(() => {
                 element.textContent += text[i];
@@ -45,6 +47,7 @@
                 if (i >= text.length) {
                     clearInterval(interval);
                     element.classList.add('done');
+                    isTyping = false;
                     resolve();
                 }
             }, speed);
@@ -69,25 +72,34 @@
     // SCENE 1: INTRO
     // ============================================================
     function initIntro() {
-        typeText(speechText, dialogues[0]);
+        btnNext.style.display = 'none';
+        typeText(speechText, dialogues[0]).then(() => {
+            btnNext.style.display = '';
+        });
     }
 
     btnNext.addEventListener('click', () => {
+        if (isTyping) return; // Don't skip while typing
+
         currentDialogue++;
 
         if (currentDialogue < dialogues.length) {
+            // Hide button while text types
+            btnNext.style.display = 'none';
+
             // Animate bubble
             speechBubble.style.animation = 'none';
             void speechBubble.offsetHeight; // reflow
             speechBubble.style.animation = 'bubbleAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
 
-            typeText(speechText, dialogues[currentDialogue]);
-
-            // On last dialogue, change button text
-            if (currentDialogue === dialogues.length - 1) {
-                btnNext.textContent = '¡Vamos!';
-                btnNext.classList.add('pulse');
-            }
+            typeText(speechText, dialogues[currentDialogue]).then(() => {
+                // On last dialogue, change button text
+                if (currentDialogue === dialogues.length - 1) {
+                    btnNext.textContent = '¡Vamos!';
+                    btnNext.classList.add('pulse');
+                }
+                btnNext.style.display = '';
+            });
         } else {
             // Switch to game scene
             switchScene(sceneIntro, sceneGame);
@@ -101,10 +113,18 @@
     // The river water area covers roughly the centre of the in_game.png
     // We'll place trash bags randomly inside the water area
     const trashPositions = [
-        { left: 25, top: 30 },
-        { left: 50, top: 50 },
-        { left: 65, top: 25 },
-        { left: 38, top: 60 }
+        { left: 22, top: 25 },
+        { left: 35, top: 32 },
+        { left: 48, top: 22 },
+        { left: 60, top: 30 },
+        { left: 72, top: 26 },
+        { left: 28, top: 45 },
+        { left: 42, top: 50 },
+        { left: 55, top: 42 },
+        { left: 68, top: 48 },
+        { left: 30, top: 62 },
+        { left: 50, top: 65 },
+        { left: 63, top: 58 }
     ];
 
     function initGame() {

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Glubby - Archivo Tierra: un juego de acertijos sobre las capas de la Tierra y la erosión">
+    <title>Glubby - Archivo Tierra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+
+        <!-- ============ SCENE 1: SPACE INTRO ============ -->
+        <div id="scene-space" class="scene active">
+            <img src="img/espacio.png" alt="Espacio" class="scene-bg" id="space-bg">
+
+            <div id="earth-container">
+                <img src="img/tierra.png" alt="Tierra" id="earth-img">
+            </div>
+
+            <div id="space-text-box" class="space-text-box">
+                <p id="space-text"></p>
+            </div>
+
+            <button id="btn-next-space" class="btn-next hidden">Siguiente</button>
+        </div>
+
+        <!-- ============ SCENE 2: NAVE – DIALOGUE & RIDDLES ============ -->
+        <div id="scene-nave" class="scene">
+            <img src="img/in_nave.jpg" alt="Interior de la nave" class="scene-bg" id="nave-bg">
+
+            <!-- Score display -->
+            <div id="score-display">
+                <span id="score-label">⭐ Puntaje</span>
+                <span id="score-value">0</span>
+            </div>
+
+            <!-- Level indicator -->
+            <div id="level-display">
+                <span id="level-label">Nivel</span>
+                <span id="level-value">1</span>
+            </div>
+
+            <!-- Character: Glubby (left) -->
+            <div id="char-glubby" class="character character-left">
+                <img src="img/glubby.png" alt="Glubby" class="character-img">
+                <div class="char-name-tag">Glubby</div>
+            </div>
+
+            <!-- Character: AURA (right) -->
+            <div id="char-aura" class="character character-right">
+                <img src="img/aura.png" alt="AURA" class="character-img">
+                <div class="char-name-tag aura-tag">AURA</div>
+            </div>
+
+            <!-- Speech bubble for Glubby -->
+            <div id="bubble-glubby" class="dialogue-bubble bubble-left hidden">
+                <p id="bubble-glubby-text"></p>
+            </div>
+
+            <!-- Speech bubble for AURA -->
+            <div id="bubble-aura" class="dialogue-bubble bubble-right hidden">
+                <p id="bubble-aura-text"></p>
+            </div>
+
+            <!-- Options container (appears between characters) -->
+            <div id="options-container" class="hidden">
+                <div id="options-grid"></div>
+            </div>
+
+            <!-- Feedback overlay -->
+            <div id="feedback-overlay" class="hidden">
+                <div id="feedback-icon"></div>
+                <p id="feedback-text"></p>
+            </div>
+
+            <!-- Next button for dialogue -->
+            <button id="btn-next-nave" class="btn-next hidden">Siguiente</button>
+        </div>
+
+        <!-- ============ SCENE 3: ENDING ============ -->
+        <div id="scene-end" class="scene">
+            <img src="img/in_nave.jpg" alt="Interior de la nave" class="scene-bg" id="end-bg">
+
+            <div id="end-glow"></div>
+
+            <div id="char-glubby-end" class="character character-left">
+                <img src="img/glubby.png" alt="Glubby" class="character-img">
+            </div>
+
+            <div id="char-aura-end" class="character character-right">
+                <img src="img/aura.png" alt="AURA" class="character-img">
+            </div>
+
+            <div id="end-message-box">
+                <h2 id="end-title"></h2>
+                <p id="end-text"></p>
+                <div id="end-score-box">
+                    <span>Puntaje Final:</span>
+                    <span id="end-score-value">0</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
