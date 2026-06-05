@@ -1,0 +1,428 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #0a0a12;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== GAME CONTAINER ===== */
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 1400px;
+    max-height: 800px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 0 60px rgba(0, 200, 120, 0.15), 0 0 120px rgba(0, 100, 200, 0.08);
+}
+
+/* ===== SCENES ===== */
+.scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+}
+
+.scene.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.scene-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* ===== GLUBBY CHARACTER (Intro & End scenes) ===== */
+.glubby-character {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    animation: glubbyBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.4));
+}
+
+.glubby-gif {
+    width: 360px;
+    height: auto;
+    image-rendering: auto;
+}
+
+@keyframes glubbyBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-12px); }
+}
+
+/* ===== SPEECH BUBBLE (Intro & End scenes) ===== */
+.speech-bubble {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 55%;
+    min-width: 320px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 22px 28px;
+    z-index: 15;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(74, 180, 100, 0.4);
+    animation: bubbleAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center bottom;
+    text-align: center;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 16px solid rgba(255, 255, 255, 0.95);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+}
+
+.speech-bubble p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #1a2e1a;
+    font-weight: 500;
+}
+
+@keyframes bubbleAppear {
+    0% { transform: translateX(-50%) scale(0); opacity: 0; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* Typing cursor effect */
+.speech-bubble p::after {
+    content: '▌';
+    animation: blink 0.8s step-end infinite;
+    color: #4ab464;
+    font-weight: 700;
+}
+
+.speech-bubble p.done::after {
+    display: none;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ===== NEXT BUTTON ===== */
+.btn-next {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 20;
+    background: linear-gradient(135deg, #4ab464, #2d8a47);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(74, 180, 100, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-next:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 36px rgba(74, 180, 100, 0.55), inset 0 1px 0 rgba(255,255,255,0.3);
+    background: linear-gradient(135deg, #5cc876, #3aa058);
+}
+
+.btn-next:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 12px rgba(74, 180, 100, 0.3);
+}
+
+/* Pulse animation when button text changes to "Vamos!" */
+.btn-next.pulse {
+    animation: btnPulse 1.2s ease-in-out infinite;
+    background: linear-gradient(135deg, #f5a623, #e8871e);
+    box-shadow: 0 6px 24px rgba(245, 166, 35, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+@keyframes btnPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 6px 24px rgba(245, 166, 35, 0.4); }
+    50% { transform: scale(1.08); box-shadow: 0 10px 40px rgba(245, 166, 35, 0.65); }
+}
+
+/* ===== SCENE 2: GAME ===== */
+
+/* Progress Bar */
+#progress-bar-container {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#progress-bar-label {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+#progress-bar-track {
+    width: 36px;
+    height: 260px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.3);
+}
+
+#progress-bar-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(0deg, #4ab464, #7ee89a);
+    border-radius: 0 0 14px 14px;
+    transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 -4px 16px rgba(74, 180, 100, 0.5);
+}
+
+#progress-bar-fill.complete {
+    background: linear-gradient(0deg, #f5a623, #ffd700);
+    box-shadow: 0 -4px 20px rgba(245, 166, 35, 0.6);
+}
+
+#progress-bar-count {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Glubby game hint */
+#glubby-game-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 70px;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.glubby-gif-small {
+    width: 100px;
+    height: auto;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+    animation: glubbyBounceSimple 2s ease-in-out infinite;
+}
+
+@keyframes glubbyBounceSimple {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.hint-bubble {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    padding: 12px 18px;
+    max-width: 220px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 0 2px rgba(74, 180, 100, 0.3);
+    position: relative;
+}
+
+.hint-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: 12px;
+    left: -12px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 14px solid rgba(255, 255, 255, 0.92);
+}
+
+.hint-bubble p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a2e1a;
+    line-height: 1.4;
+}
+
+/* Trash bags */
+.trash-bag {
+    position: absolute;
+    width: 65px;
+    height: auto;
+    cursor: grab;
+    z-index: 15;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+    transition: filter 0.2s, transform 0.2s;
+    image-rendering: pixelated;
+}
+
+.trash-bag:hover {
+    filter: drop-shadow(0 6px 16px rgba(0,0,0,0.7)) brightness(1.15);
+    transform: scale(1.1);
+}
+
+.trash-bag.dragging {
+    cursor: grabbing;
+    z-index: 100;
+    filter: drop-shadow(0 12px 28px rgba(0,0,0,0.6)) brightness(1.2);
+    transition: none;
+}
+
+.trash-bag.removed {
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+    transform: scale(0) rotate(45deg);
+    pointer-events: none;
+}
+
+/* Drop zones (invisible but functional) */
+.drop-zone {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#drop-zone-left {
+    left: 0;
+    width: 12%;
+}
+
+#drop-zone-right {
+    right: 0;
+    width: 12%;
+}
+
+.drop-zone.highlight {
+    background: rgba(74, 180, 100, 0.15);
+    border: 3px dashed rgba(74, 180, 100, 0.5);
+    border-radius: 12px;
+}
+
+/* ===== SCENE 3: ENDING ===== */
+/* Glubby-end inherits centered positioning from .glubby-character */
+
+#speech-bubble-end {
+    top: 6%;
+    max-width: 60%;
+}
+
+/* ===== SCREEN FLASH EFFECT ===== */
+.flash-overlay {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    z-index: 50;
+    animation: flashFade 0.8s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes flashFade {
+    0% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+/* ===== CONFETTI / CELEBRATION ===== */
+.celebration-particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    z-index: 30;
+    pointer-events: none;
+    animation: particleFall 2s ease-in forwards;
+}
+
+@keyframes particleFall {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(400px) rotate(720deg) scale(0);
+        opacity: 0;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .glubby-gif { width: 240px; }
+    .speech-bubble {
+        max-width: 65%;
+        min-width: 260px;
+        padding: 16px 20px;
+    }
+    .speech-bubble p { font-size: 0.9rem; }
+    .btn-next {
+        padding: 12px 28px;
+        font-size: 1rem;
+    }
+    .trash-bag { width: 50px; }
+    .glubby-gif-small { width: 70px; }
+    #progress-bar-track { height: 200px; width: 30px; }
+}
+
+@media (max-width: 600px) {
+    .glubby-gif { width: 180px; }
+    .speech-bubble {
+        max-width: 85%;
+        min-width: 200px;
+        padding: 12px 16px;
+    }
+    .speech-bubble p { font-size: 0.8rem; }
+    .btn-next {
+        padding: 10px 22px;
+        font-size: 0.9rem;
+        top: 12px;
+        right: 12px;
+    }
+    .trash-bag { width: 40px; }
+    .glubby-gif-small { width: 55px; }
+    .hint-bubble p { font-size: 0.75rem; }
+    #progress-bar-track { height: 160px; width: 26px; }
+}

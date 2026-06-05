@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Glubby - Un juego educativo sobre el cuidado del agua y los bosques">
+    <title>Glubby - Cuida el Agua</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+
+        <!-- ============ SCENE 1: INTRO ============ -->
+        <div id="scene-intro" class="scene active">
+            <img src="img/paisaje_limpio.png" alt="Bosque limpio" class="scene-bg" id="intro-bg">
+            
+            <div id="glubby-intro" class="glubby-character">
+                <img src="img/glubby.gif" alt="Glubby" class="glubby-gif">
+            </div>
+
+            <div id="speech-bubble" class="speech-bubble">
+                <p id="speech-text"></p>
+            </div>
+
+            <button id="btn-next" class="btn-next">Siguiente</button>
+        </div>
+
+        <!-- ============ SCENE 2: GAME ============ -->
+        <div id="scene-game" class="scene">
+            <img src="img/in_game.png" alt="Río contaminado" class="scene-bg" id="game-bg">
+
+            <!-- Progress bar on the left -->
+            <div id="progress-bar-container">
+                <div id="progress-bar-label">Progreso</div>
+                <div id="progress-bar-track">
+                    <div id="progress-bar-fill"></div>
+                </div>
+                <div id="progress-bar-count">0 / 4</div>
+            </div>
+
+            <!-- Glubby hint in corner -->
+            <div id="glubby-game-hint">
+                <img src="img/glubby.gif" alt="Glubby" class="glubby-gif-small">
+                <div class="hint-bubble">
+                    <p>Arrastra la basura fuera del río</p>
+                </div>
+            </div>
+
+            <!-- Trash bags — will be placed by JS -->
+            <div id="trash-area">
+                <img src="img/basura_sprite.png" alt="Basura" class="trash-bag" data-index="0">
+                <img src="img/basura_sprite.png" alt="Basura" class="trash-bag" data-index="1">
+                <img src="img/basura_sprite.png" alt="Basura" class="trash-bag" data-index="2">
+                <img src="img/basura_sprite.png" alt="Basura" class="trash-bag" data-index="3">
+            </div>
+
+            <!-- Drop zone indicators on the banks -->
+            <div id="drop-zone-left" class="drop-zone"></div>
+            <div id="drop-zone-right" class="drop-zone"></div>
+        </div>
+
+        <!-- ============ SCENE 3: ENDING ============ -->
+        <div id="scene-end" class="scene">
+            <img src="img/in_game_2.png" alt="Río limpio" class="scene-bg" id="end-bg">
+
+            <div id="glubby-end" class="glubby-character">
+                <img src="img/glubby.gif" alt="Glubby" class="glubby-gif">
+            </div>
+
+            <div id="speech-bubble-end" class="speech-bubble">
+                <p id="speech-text-end"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
