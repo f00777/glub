@@ -1,5 +1,7 @@
 /* ===== RESET & BASE ===== */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -69,14 +71,19 @@ body {
     position: absolute;
     inset: 0;
     background: radial-gradient(ellipse at 30% 40%, rgba(60, 80, 180, 0.15) 0%, transparent 60%),
-                radial-gradient(ellipse at 70% 60%, rgba(120, 50, 160, 0.1) 0%, transparent 50%);
+        radial-gradient(ellipse at 70% 60%, rgba(120, 50, 160, 0.1) 0%, transparent 50%);
     z-index: 1;
     animation: nebulaShift 12s ease-in-out infinite alternate;
 }
 
 @keyframes nebulaShift {
-    0% { opacity: 0.6; }
-    100% { opacity: 1; }
+    0% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+    }
 }
 
 #earth-container {
@@ -98,13 +105,25 @@ body {
 }
 
 @keyframes earthFloat {
-    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
-    50% { transform: translate(-50%, -50%) translateY(-16px); }
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) translateY(-16px);
+    }
 }
 
 @keyframes earthSpin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .space-text-box {
@@ -158,7 +177,7 @@ body {
     font-weight: 700;
     border-radius: 50px;
     cursor: pointer;
-    box-shadow: 0 6px 24px rgba(74, 143, 247, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    box-shadow: 0 6px 24px rgba(74, 143, 247, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -168,7 +187,7 @@ body {
 
 .btn-next:hover {
     transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 10px 36px rgba(74, 143, 247, 0.55), inset 0 1px 0 rgba(255,255,255,0.3);
+    box-shadow: 0 10px 36px rgba(74, 143, 247, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     background: linear-gradient(135deg, #5a9fff, #7c6cf7);
 }
 
@@ -218,9 +237,17 @@ body {
 }
 
 @keyframes scoreBump {
-    0% { transform: scale(1); }
-    40% { transform: scale(1.4); }
-    100% { transform: scale(1); }
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.4);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 #score-value.positive {
@@ -310,8 +337,15 @@ body {
 }
 
 @keyframes charFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 /* Dialogue bubbles */
@@ -385,12 +419,21 @@ body {
 }
 
 @keyframes blink {
-    50% { opacity: 0; }
+    50% {
+        opacity: 0;
+    }
 }
 
 @keyframes bubblePop {
-    0% { transform: scale(0); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 /* ===== OPTIONS ===== */
@@ -400,8 +443,9 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 22;
-    width: 44%;
-    min-width: 340px;
+    width: 30%;
+    min-width: 280px;
+    max-width: 380px;
     opacity: 1;
     transition: opacity 0.4s ease, transform 0.4s ease;
 }
@@ -468,17 +512,41 @@ body {
 }
 
 @keyframes correctFlash {
-    0% { box-shadow: 0 0 0 rgba(126, 232, 154, 0); }
-    50% { box-shadow: 0 0 40px rgba(126, 232, 154, 0.5); }
-    100% { box-shadow: 0 6px 20px rgba(126, 232, 154, 0.2); }
+    0% {
+        box-shadow: 0 0 0 rgba(126, 232, 154, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(126, 232, 154, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 6px 20px rgba(126, 232, 154, 0.2);
+    }
 }
 
 @keyframes incorrectShake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-8px); }
-    40% { transform: translateX(8px); }
-    60% { transform: translateX(-6px); }
-    80% { transform: translateX(4px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-8px);
+    }
+
+    40% {
+        transform: translateX(8px);
+    }
+
+    60% {
+        transform: translateX(-6px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
 }
 
 /* ===== FEEDBACK OVERLAY ===== */
@@ -539,8 +607,13 @@ body {
 }
 
 @keyframes endGlow {
-    0% { opacity: 0.5; }
-    100% { opacity: 1; }
+    0% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
 }
 
 #end-message-box {
@@ -562,8 +635,15 @@ body {
 }
 
 @keyframes endBoxAppear {
-    0% { transform: translateX(-50%) scale(0) translateY(40px); opacity: 0; }
-    100% { transform: translateX(-50%) scale(1) translateY(0); opacity: 1; }
+    0% {
+        transform: translateX(-50%) scale(0) translateY(40px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1) translateY(0);
+        opacity: 1;
+    }
 }
 
 #end-title {
@@ -616,8 +696,13 @@ body {
 }
 
 @keyframes flashFade {
-    0% { opacity: 0.8; }
-    100% { opacity: 0; }
+    0% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+    }
 }
 
 /* ===== CONFETTI / CELEBRATION ===== */
@@ -636,6 +721,7 @@ body {
         transform: translateY(0) rotate(0deg) scale(1);
         opacity: 1;
     }
+
     100% {
         transform: translateY(400px) rotate(720deg) scale(0);
         opacity: 0;
@@ -644,69 +730,194 @@ body {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1000px) {
-    .character-img { width: 170px; }
-    .dialogue-bubble { max-width: 34%; min-width: 200px; }
-    .dialogue-bubble p { font-size: 0.85rem; }
-    #options-container { width: 36%; min-width: 280px; }
-    .option-btn { font-size: 0.9rem; padding: 12px 18px; }
-    #earth-img { width: 220px; height: 220px; }
+    .character-img {
+        width: 170px;
+    }
+
+    .dialogue-bubble {
+        max-width: 34%;
+        min-width: 200px;
+    }
+
+    .dialogue-bubble p {
+        font-size: 0.85rem;
+    }
+
+    #options-container {
+        width: 30%;
+        min-width: 240px;
+        max-width: 380px;
+    }
+
+    .option-btn {
+        font-size: 0.9rem;
+        padding: 12px 18px;
+    }
+
+    #earth-img {
+        width: 220px;
+        height: 220px;
+    }
 }
 
 @media (max-width: 768px) {
-    .character-img { width: 130px; }
-    .character-left { left: 2%; }
-    .character-right { right: 2%; }
+    .character-img {
+        width: 130px;
+    }
+
+    .character-left {
+        left: 2%;
+    }
+
+    .character-right {
+        right: 2%;
+    }
+
     .dialogue-bubble {
         max-width: 40%;
         min-width: 160px;
         padding: 12px 16px;
     }
-    .dialogue-bubble p { font-size: 0.78rem; }
-    .bubble-left { bottom: 36%; left: 2%; }
-    .bubble-right { bottom: 36%; right: 2%; }
-    #options-container { width: 42%; min-width: 240px; }
-    .option-btn { font-size: 0.85rem; padding: 10px 14px; }
+
+    .dialogue-bubble p {
+        font-size: 0.78rem;
+    }
+
+    .bubble-left {
+        bottom: 36%;
+        left: 2%;
+    }
+
+    .bubble-right {
+        bottom: 36%;
+        right: 2%;
+    }
+
+    #options-container {
+        width: 32%;
+        min-width: 200px;
+        max-width: 340px;
+    }
+
+    .option-btn {
+        font-size: 0.85rem;
+        padding: 10px 14px;
+    }
+
     .btn-next {
         padding: 10px 24px;
         font-size: 0.95rem;
         top: 14px;
         right: 14px;
     }
-    #score-display, #level-display {
+
+    #score-display,
+    #level-display {
         padding: 8px 16px;
         top: 14px;
     }
-    #score-label, #level-label { font-size: 0.8rem; }
-    #score-value, #level-value { font-size: 1.1rem; }
-    #earth-img { width: 180px; height: 180px; }
-    .space-text-box { max-width: 400px; padding: 16px 24px; }
-    .space-text-box p { font-size: 1rem; }
-    #end-message-box { padding: 24px 28px; }
-    #end-title { font-size: 1.3rem; }
-    #end-text { font-size: 0.9rem; }
+
+    #score-label,
+    #level-label {
+        font-size: 0.8rem;
+    }
+
+    #score-value,
+    #level-value {
+        font-size: 1.1rem;
+    }
+
+    #earth-img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .space-text-box {
+        max-width: 400px;
+        padding: 16px 24px;
+    }
+
+    .space-text-box p {
+        font-size: 1rem;
+    }
+
+    #end-message-box {
+        padding: 24px 28px;
+    }
+
+    #end-title {
+        font-size: 1.3rem;
+    }
+
+    #end-text {
+        font-size: 0.9rem;
+    }
 }
 
 @media (max-width: 500px) {
-    .character-img { width: 90px; }
+    .character-img {
+        width: 90px;
+    }
+
     .dialogue-bubble {
         max-width: 44%;
         min-width: 120px;
         padding: 10px 12px;
     }
-    .dialogue-bubble p { font-size: 0.7rem; line-height: 1.4; }
-    #options-container { width: 48%; min-width: 180px; }
-    .option-btn { font-size: 0.78rem; padding: 8px 10px; border-radius: 10px; }
+
+    .dialogue-bubble p {
+        font-size: 0.7rem;
+        line-height: 1.4;
+    }
+
+    #options-container {
+        width: 38%;
+        min-width: 160px;
+        max-width: 280px;
+    }
+
+    .option-btn {
+        font-size: 0.78rem;
+        padding: 8px 10px;
+        border-radius: 10px;
+    }
+
     .btn-next {
         padding: 8px 18px;
         font-size: 0.85rem;
         top: 10px;
         right: 10px;
     }
-    #earth-img { width: 140px; height: 140px; }
-    .space-text-box { max-width: 300px; padding: 12px 18px; }
-    .space-text-box p { font-size: 0.85rem; }
-    .char-name-tag { font-size: 0.7rem; padding: 3px 10px; }
-    #end-message-box { padding: 18px 20px; width: 92%; }
-    #end-title { font-size: 1.1rem; }
-    #end-text { font-size: 0.82rem; }
+
+    #earth-img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .space-text-box {
+        max-width: 300px;
+        padding: 12px 18px;
+    }
+
+    .space-text-box p {
+        font-size: 0.85rem;
+    }
+
+    .char-name-tag {
+        font-size: 0.7rem;
+        padding: 3px 10px;
+    }
+
+    #end-message-box {
+        padding: 18px 20px;
+        width: 92%;
+    }
+
+    #end-title {
+        font-size: 1.1rem;
+    }
+
+    #end-text {
+        font-size: 0.82rem;
+    }
 }

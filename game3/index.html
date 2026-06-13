@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glubby - Estados de la Materia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-wrapper">
+        <!-- Ambient laboratory background elements -->
+        <div class="ambient-bg">
+            <div class="ambient-glow glow-1"></div>
+            <div class="ambient-glow glow-2"></div>
+        </div>
+
+        <!-- Main Layout Grid -->
+        <div class="layout-grid">
+            
+            <!-- Left Column: Story & Objective -->
+            <div class="col-left">
+                <div id="story-block" class="info-card">
+                    <div class="card-header blue-header">
+                        <h2 id="story-title">Estado Líquido</h2>
+                    </div>
+                    <div class="card-body">
+                        <p id="story-body">Estoy flotando, este es mi estado natural, el estado líquido ¡Me gusta!</p>
+                    </div>
+                </div>
+
+                <div id="objective-block" class="info-card objective-card">
+                    <div class="card-header simple-header">
+                        <span class="star-icon">⭐</span> Objetivo
+                    </div>
+                    <div class="card-body">
+                        <p>Juega con la temperatura y descubre la naturaleza de los estados</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Column: Main interaction area -->
+            <div class="col-center">
+                <!-- State Indicators -->
+                <div class="state-indicators">
+                    <div class="state-dot" id="dot-solid" data-state="solid"><span class="dot-icon">❄️</span></div>
+                    <div class="state-dot active" id="dot-liquid" data-state="liquid"><span class="dot-icon">💧</span></div>
+                    <div class="state-dot" id="dot-gas" data-state="gas"><span class="dot-icon">🔥</span></div>
+                </div>
+
+                <!-- Laboratory Setup (Glass bowl + Base) -->
+                <div class="laboratory-setup">
+                    <div class="glass-bowl-container">
+                        <div class="glass-bowl state-liquid" id="glass-bowl">
+                            <!-- Visual effects inside the bowl -->
+                            <div class="bowl-overlay-fx"></div>
+                            
+                            <!-- Glubby Sprite -->
+                            <div id="glubby-in-bowl" class="glubby-in-bowl">
+                                <div class="glubby-sprite state-liquid" id="glubby-sprite"></div>
+                            </div>
+                        </div>
+                        <div class="bowl-base">
+                            <div class="base-lights">
+                                <div class="base-light c-blue"></div>
+                                <div class="base-light c-yellow"></div>
+                                <div class="base-light c-red"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Controls Panel -->
+                    <div class="controls-area">
+                        <div class="slider-container">
+                            <div class="temp-icon">❄️</div>
+                            <div class="temp-track" id="temp-track">
+                                <div id="temp-track-fill"></div>
+                                <div id="temp-knob" class="temp-knob"></div>
+                            </div>
+                            <div class="temp-icon">🔥</div>
+                        </div>
+                        <button id="play-btn" class="play-btn">
+                            <span class="play-icon">▶</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Molecules View -->
+            <div class="col-right">
+                <div id="molecule-block" class="info-card molecule-card">
+                    <div class="molecule-display-area">
+                        <!-- CSS Particles Container -->
+                        <div id="molecule-container" class="molecule-container state-liquid"></div>
+                    </div>
+                    <div class="card-footer">
+                        <p id="molecule-text">Aquí las moléculas se encuentran ligeramente separadas, lo suficiente para que en este estado, la materia se adapte a su recipiente</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

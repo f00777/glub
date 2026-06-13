@@ -13,7 +13,7 @@
 <body>
     <div id="game-container">
 
-        <!-- ============ SCENE 1: INTRO ============ -->
+        <!-- ============ SCENE 1: INTRO (Mission 1) ============ -->
         <div id="scene-intro" class="scene active">
             <img src="img/paisaje_limpio.png" alt="Bosque limpio" class="scene-bg" id="intro-bg">
             
@@ -28,7 +28,7 @@
             <button id="btn-next" class="btn-next">Siguiente</button>
         </div>
 
-        <!-- ============ SCENE 2: GAME ============ -->
+        <!-- ============ SCENE 2: GAME (Mission 1 – Drag trash) ============ -->
         <div id="scene-game" class="scene">
             <img src="img/in_game.png" alt="Río contaminado" class="scene-bg" id="game-bg">
 
@@ -70,7 +70,7 @@
             <div id="drop-zone-right" class="drop-zone"></div>
         </div>
 
-        <!-- ============ SCENE 3: ENDING ============ -->
+        <!-- ============ SCENE 3: ENDING Mission 1 ============ -->
         <div id="scene-end" class="scene">
             <img src="img/in_game_2.png" alt="Río limpio" class="scene-bg" id="end-bg">
 
@@ -81,6 +81,88 @@
             <div id="speech-bubble-end" class="speech-bubble">
                 <p id="speech-text-end"></p>
             </div>
+
+            <button id="btn-next-m2" class="btn-next" style="display:none;">Siguiente Misión</button>
+        </div>
+
+        <!-- ============ SCENE 4: MISSION 2 INTRO (Landscape + Rabbit) ============ -->
+        <div id="scene-m2-intro" class="scene">
+            <img src="mision2/paisaje.png" alt="Paisaje del bosque" class="scene-bg" id="m2-intro-bg">
+
+            <!-- Animated rabbit under the main tree -->
+            <div id="rabbit-container">
+                <img src="mision2/conejo1.png" alt="Conejo" class="rabbit-frame rabbit-frame-1" id="rabbit-frame-1">
+                <img src="mision2/conejo2.png" alt="Conejo" class="rabbit-frame rabbit-frame-2" id="rabbit-frame-2">
+            </div>
+
+            <!-- Acorns falling from tree (spawned by JS) -->
+            <div id="acorns-container"></div>
+
+            <!-- Glubby speaking -->
+            <div id="glubby-m2-intro" class="glubby-character glubby-m2-intro-pos">
+                <img src="img/glubby.gif" alt="Glubby" class="glubby-gif">
+            </div>
+
+            <div id="speech-bubble-m2-intro" class="speech-bubble">
+                <p id="speech-text-m2-intro"></p>
+            </div>
+
+            <button id="btn-next-m2-intro" class="btn-next" style="display:none;">Siguiente</button>
+        </div>
+
+        <!-- ============ SCENE 5: MISSION 2 GAME (Waterfall + Falling Trash) ============ -->
+        <div id="scene-m2-game" class="scene">
+            <img src="mision2/mision2.png" alt="Catarata" class="scene-bg" id="m2-game-bg">
+
+            <!-- Progress bar on the left -->
+            <div id="m2-progress-bar-container" class="m2-progress-container">
+                <div class="m2-progress-label">Progreso</div>
+                <div class="m2-progress-track">
+                    <div id="m2-progress-fill" class="m2-progress-fill"></div>
+                </div>
+                <div id="m2-progress-count" class="m2-progress-count">0 / 10</div>
+            </div>
+
+            <!-- Falling trash area (spawned dynamically by JS) -->
+            <div id="m2-trash-area"></div>
+
+            <!-- Glubby hint in corner -->
+            <div id="glubby-m2-hint">
+                <img src="img/glubby.gif" alt="Glubby" class="glubby-gif-small">
+                <div class="hint-bubble">
+                    <p>¡Haz clic en los desechos antes de que lleguen al agua!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ SCENE 6: FINAL ENDING ============ -->
+        <div id="scene-final-end" class="scene">
+            <img src="mision2/paisaje.png" alt="Paisaje final" class="scene-bg" id="final-end-bg">
+
+            <div id="glubby-final-end" class="glubby-character">
+                <img src="img/glubby.gif" alt="Glubby" class="glubby-gif">
+            </div>
+
+            <div id="speech-bubble-final-end" class="speech-bubble">
+                <p id="speech-text-final-end"></p>
+            </div>
+
+            <button id="btn-next-gif-end" class="btn-next" style="display:none;">Siguiente</button>
+        </div>
+
+        <!-- ============ SCENE 7: GIF EPILOGUE ============ -->
+        <div id="scene-gif-end" class="scene">
+            <img src="mision2/final.gif" alt="Descomponedores" class="scene-bg-gif" id="gif-end-bg">
+
+            <div id="glubby-gif-end" class="glubby-character glubby-gif-end-pos">
+                <img src="img/glubby.gif" alt="Glubby" class="glubby-gif">
+            </div>
+
+            <div id="speech-bubble-gif-end" class="speech-bubble">
+                <p id="speech-text-gif-end"></p>
+            </div>
+
+            <button id="btn-next-gif-dialogue" class="btn-next" style="display:none;">Siguiente</button>
         </div>
 
     </div>

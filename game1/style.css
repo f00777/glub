@@ -389,6 +389,257 @@ body {
     }
 }
 
+
+/* ======================================================== */
+/* ===== MISSION 2 STYLES ===== */
+/* ======================================================== */
+
+/* ===== SCENE 4: MISSION 2 INTRO ===== */
+
+/* Glubby position for M2 intro – bottom-left corner */
+.glubby-m2-intro-pos {
+    left: 12%;
+    bottom: 4%;
+    transform: translateX(0);
+}
+
+.glubby-m2-intro-pos .glubby-gif {
+    width: 280px;
+}
+
+@keyframes glubbyBounceLeft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.glubby-m2-intro-pos {
+    animation: glubbyBounceLeft 2s ease-in-out infinite;
+}
+
+/* Rabbit container — under the main tree (center of paisaje.png) */
+#rabbit-container {
+    position: absolute;
+    bottom: 14%;
+    left: 46%;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: 120px;
+    height: auto;
+}
+
+.rabbit-frame {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    image-rendering: auto;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+    transition: opacity 0.15s ease;
+}
+
+.rabbit-frame-1 {
+    opacity: 1;
+}
+
+/* conejo2.png (272x541) is much taller than conejo1 (589x623) at same width.
+   Scale frame 2 to ~55% width so rendered heights match. */
+.rabbit-frame-2 {
+    opacity: 0;
+    width: 55%;
+    left: 22%;
+}
+
+/* Acorn falling */
+.acorn {
+    position: absolute;
+    width: 28px;
+    height: auto;
+    z-index: 4;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+    animation: acornFall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes acornFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(500px) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+
+/* ===== SCENE 5: MISSION 2 GAME — Waterfall Trash ===== */
+
+#m2-trash-area {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* Falling trash item */
+.m2-falling-trash {
+    position: absolute;
+    width: 55px;
+    height: auto;
+    cursor: pointer;
+    z-index: 12;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    transition: filter 0.15s ease;
+    /* animation is set via JS */
+}
+
+.m2-falling-trash:hover {
+    filter: drop-shadow(0 6px 18px rgba(255, 80, 80, 0.6)) brightness(1.3);
+    transform: scale(1.15);
+}
+
+.m2-falling-trash.popped {
+    animation: trashPop 0.4s ease-out forwards !important;
+    pointer-events: none;
+}
+
+@keyframes trashPop {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.4) rotate(20deg);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(0) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+@keyframes trashFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(calc(100vh)) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+/* Mission 2 progress bar */
+.m2-progress-container {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.m2-progress-label {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.m2-progress-track {
+    width: 36px;
+    height: 260px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.m2-progress-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(0deg, #4ab464, #7ee89a);
+    border-radius: 0 0 14px 14px;
+    transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 -4px 16px rgba(74, 180, 100, 0.5);
+}
+
+.m2-progress-fill.complete {
+    background: linear-gradient(0deg, #f5a623, #ffd700);
+    box-shadow: 0 -4px 20px rgba(245, 166, 35, 0.6);
+}
+
+.m2-progress-count {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Glubby hint for M2 game */
+#glubby-m2-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 70px;
+    z-index: 25;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+
+/* ===== SCENE 7: FINAL GIF EPILOGUE ===== */
+
+#scene-gif-end .scene-bg-gif {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.glubby-gif-end-pos {
+    left: 8%;
+    bottom: 4%;
+    transform: translateX(0);
+}
+
+.glubby-gif-end-pos .glubby-gif {
+    width: 240px;
+}
+
+@keyframes glubbyBounceGifEnd {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.glubby-gif-end-pos {
+    animation: glubbyBounceGifEnd 2s ease-in-out infinite;
+}
+
+#speech-bubble-gif-end {
+    top: 6%;
+    max-width: 55%;
+}
+
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
     .glubby-gif { width: 240px; }
@@ -405,6 +656,10 @@ body {
     .trash-bag { width: 50px; }
     .glubby-gif-small { width: 70px; }
     #progress-bar-track { height: 200px; width: 30px; }
+    .glubby-m2-intro-pos .glubby-gif { width: 200px; }
+    #rabbit-container { width: 90px; }
+    .m2-falling-trash { width: 45px; }
+    .m2-progress-track { height: 200px; width: 30px; }
 }
 
 @media (max-width: 600px) {
@@ -425,4 +680,9 @@ body {
     .glubby-gif-small { width: 55px; }
     .hint-bubble p { font-size: 0.75rem; }
     #progress-bar-track { height: 160px; width: 26px; }
+    .glubby-m2-intro-pos .glubby-gif { width: 150px; }
+    #rabbit-container { width: 70px; bottom: 10%; }
+    .m2-falling-trash { width: 35px; }
+    .m2-progress-track { height: 160px; width: 26px; }
+    .acorn { width: 20px; }
 }
